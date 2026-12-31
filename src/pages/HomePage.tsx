@@ -1,0 +1,313 @@
+import HeroBadgeCentered from "@/components/sections/hero/HeroBadgeCentered";
+import AboutCompareLists from "@/components/sections/about/AboutCompareLists";
+import FeaturesStackedGlass from "@/components/sections/features/FeaturesStackedGlass";
+import PricingHairlineCards from "@/components/sections/pricing/PricingHairlineCards";
+import TestimonialLogoCarousel from "@/components/sections/testimonial/TestimonialLogoCarousel";
+import FaqCardGrid from "@/components/sections/faq/FaqCardGrid";
+import ContactFormGlassPhoto from "@/components/sections/contact/ContactFormGlassPhoto";
+import StrandField from "@/components/kit/StrandField";
+import LoaderStrandRing from "@/components/loaders/LoaderStrandRing";
+import { Box, Code2, Compass, Hexagon, Layers, Triangle } from "lucide-react";
+
+export default function HomePage() {
+  return (
+    <>
+      <StrandField
+
+      />
+
+      <LoaderStrandRing
+        brand="AXIS AGENT"
+        introDelay={1.4}
+      />
+
+      <div id="hero" data-webild-section="HeroBadgeCentered" data-webild-section-id="HeroBadgeCentered-1" data-section="hero">
+        <HeroBadgeCentered
+          introDelay={1.4}
+          badge={{
+            label: "Studio",
+            text: "Custom web design and development",
+            href: "#services"
+          }}
+          title="Websites built to win more work"
+          description="Fast, clear websites built to grow your business. Send your project details by email or WhatsApp."
+          primaryButton={{
+            text: "Send project details",
+            href: "#contact"
+          }}
+          secondaryButton={{
+            text: "View pricing",
+            href: "#pricing"
+          }}
+          images={[
+            {
+              imageSrc: "https://img.b2bpic.net/free-photo/team-diverse-analysts-consultants-reviewing-data-checklists_482257-125957.jpg",
+              imageAlt: "hands drawing on paper layout"
+            },
+            {
+              imageSrc: "https://img.b2bpic.net/free-photo/modern-office-space-with-futuristic-decor-furniture_23-2151797617.jpg",
+              imageAlt: "modern office desk with laptop"
+            },
+            {
+              imageSrc: "https://img.b2bpic.net/free-photo/white-modern-working-place-interior-with-light-colored-wooden-wall_176420-6576.jpg?_wi=1",
+              imageAlt: "White modern working place interior with light-colored wooden wall"
+            },
+            {
+              imageSrc: "https://img.b2bpic.net/free-photo/tablet-top-desk-mock-up-with-copy-space_23-2148269864.jpg",
+              imageAlt: "Tablet on top of desk mock-up with copy-space"
+            },
+            {
+              imageSrc: "https://img.b2bpic.net/free-photo/close-up-hand-writing-map_23-2148666276.jpg",
+              imageAlt: "Close-up hand writing on map"
+            },
+            {
+              imageSrc: "https://img.b2bpic.net/free-photo/architecture-project-tablet-mockup_23-2148252114.jpg",
+              imageAlt: "Architecture project and tablet mockup"
+            },
+            {
+              imageSrc: "https://img.b2bpic.net/free-photo/close-up-sketch-desk_1098-2086.jpg",
+              imageAlt: "Close-up of sketch on desk"
+            },
+            {
+              imageSrc: "https://img.b2bpic.net/free-photo/pencil-near-sheets-smartphone-ruler-protractor_23-2148036989.jpg",
+              imageAlt: "Pencil near sheets, smartphone, ruler and protractor"
+            }
+          ]}
+        />
+      </div>
+
+      <div id="about" data-webild-section="AboutCompareLists" data-webild-section-id="AboutCompareLists-1" data-section="about">
+        <AboutCompareLists
+          tag="Why AXIS AGENT"
+          title="Built for clarity, speed,"
+          titleMuted="and real business goals."
+          otherTitle="The usual way"
+          otherItems={[
+            "Vague timelines with no launch date",
+            "Bloated templates that load slowly",
+            "Cluttered layouts that hide your offer",
+            "Slow replies through layers of middlemen",
+            "Sites built for looks, not inquiries"
+          ]}
+          brandName="AXIS AGENT"
+          brandIcon={Code2}
+          items={[
+            "Clear scope from layout to launch",
+            "Custom code tuned for fast loading",
+            "Clean structure that explains your offer",
+            "Direct communication at every project step",
+            "Built to turn visitors into inquiries"
+          ]}
+        />
+      </div>
+
+      <div id="services" data-webild-section="FeaturesStackedGlass" data-webild-section-id="FeaturesStackedGlass-1" data-section="services" data-scene>
+        <FeaturesStackedGlass
+          tag="What we build"
+          title="Three things"
+          titleMuted="every site needs"
+          items={[
+            {
+              title: "Responsive design",
+              description: "Layouts tested for phones, tablets, and desktops so nothing breaks.",
+              imageSrc: "https://img.b2bpic.net/free-photo/web-design-template-copy-space-concept_53876-120756.jpg",
+              imageAlt: "Web Design Template Copy Space Concept",
+              button: {
+                text: "View packages",
+                href: "#pricing"
+              }
+            },
+            {
+              title: "Custom development",
+              description: "Code written around your brand, your content, and your goals.",
+              imageSrc: "https://img.b2bpic.net/free-photo/programming-code-pc-display-used-developing-software_482257-122979.jpg",
+              imageAlt: "Programming code on PC display used for developing software",
+              button: {
+                text: "View packages",
+                href: "#pricing"
+              }
+            },
+            {
+              title: "Speed and structure",
+              description: "Fast load times and clean pages so customers can find and read what matters.",
+              imageSrc: "https://img.b2bpic.net/free-photo/modern-server-facility-operating-advanced-ai-tasks-3d-rendering_482257-124597.jpg",
+              imageAlt: "Modern server facility operating advanced AI tasks 3D rendering",
+              button: {
+                text: "View packages",
+                href: "#pricing"
+              }
+            }
+          ]}
+        />
+      </div>
+
+      <div id="pricing" data-webild-section="PricingHairlineCards" data-webild-section-id="PricingHairlineCards-1" data-section="pricing">
+        <PricingHairlineCards
+          tag="Simple pricing"
+          title="Pick a website package"
+          titleMuted="with clear fixed prices."
+          primaryButton={{
+            text: "Get started",
+            href: "#contact"
+          }}
+          items={[
+            {
+              title: "Starter",
+              price: "$1,999",
+              unit: "one-time",
+              description: "Essential website package for new ventures.",
+              features: [
+                "Responsive layout",
+                "Speed optimization",
+                "Contact form setup",
+                "Email support"
+              ]
+            },
+            {
+              title: "Professional",
+              price: "$3,999",
+              unit: "one-time",
+              description: "Expanded site for growing brands.",
+              features: [
+                "Everything in Starter",
+                "Multi-page custom layout",
+                "Conversion optimization",
+                "Priority support",
+                "Basic analytics"
+              ]
+            },
+            {
+              title: "Custom",
+              price: "$6,999",
+              unit: "one-time",
+              description: "Tailored build for larger projects.",
+              features: [
+                "Everything in Professional",
+                "Full custom design system",
+                "Advanced performance tuning",
+                "Dedicated launch support"
+              ]
+            }
+          ]}
+        />
+      </div>
+
+      <div id="testimonial" data-webild-section="TestimonialLogoCarousel" data-webild-section-id="TestimonialLogoCarousel-1" data-section="testimonial">
+        <TestimonialLogoCarousel
+          tag="Client stories"
+          title="What clients say"
+          titleMuted="after launch"
+          secondaryButton={{
+            text: "Start your project",
+            href: "#contact"
+          }}
+          testimonials={[
+            {
+              quote: "AXIS AGENT gave our business a sharp new site that brings in better leads.",
+              name: "James Kelly",
+              role: "CEO at Kestrel Supply",
+              company: "Kestrel Supply",
+              icon: Hexagon
+            },
+            {
+              quote: "Direct communication, fast turnaround, and no wasted steps.",
+              name: "Leah Shaw",
+              role: "Founder at Alder Studio",
+              company: "Alder Studio",
+              icon: Triangle
+            },
+            {
+              quote: "Our new pages load quickly and look great on every phone we tested.",
+              name: "Caleb Hayes",
+              role: "Director at Harborview Tech",
+              company: "Harborview Tech",
+              icon: Layers
+            },
+            {
+              quote: "Clear pricing and strong work from first draft to launch.",
+              name: "Abigail Hughes",
+              role: "Partner at Bramwell Legal",
+              company: "Bramwell Legal",
+              icon: Box
+            },
+            {
+              quote: "Smooth process from the first message to going live.",
+              name: "Luke Price",
+              role: "Owner at Fieldstone Goods",
+              company: "Fieldstone Goods",
+              icon: Compass
+            }
+          ]}
+          labels={{
+            previous: "Previous",
+            next: "Next"
+          }}
+        />
+      </div>
+
+      <div id="faq" data-webild-section="FaqCardGrid" data-webild-section-id="FaqCardGrid-1" data-section="faq">
+        <FaqCardGrid
+          tag="Support"
+          title="Before you reach out."
+          titleMuted="Clear answers to common questions."
+          items={[
+            {
+              title: "What does AXIS AGENT build?",
+              description: "We design and develop responsive custom websites for businesses."
+            },
+            {
+              title: "How do we start a project?",
+              description: "Send your project details by email or WhatsApp and we will reply within 24 hours."
+            },
+            {
+              title: "Do all plans include mobile layouts?",
+              description: "Yes. Every website package is built to work cleanly on phones, tablets, and desktops."
+            },
+            {
+              title: "How long does a build take?",
+              description: "Most custom websites launch in two to four weeks, depending on page count and how quickly your content is ready."
+            },
+            {
+              title: "What should I share when inquiring?",
+              description: "Tell us your business goals, rough page count, preferred package, and any example sites you like so we can confirm scope and timeline."
+            },
+            {
+              title: "Do I own the website after launch?",
+              description: "Yes. Once the build is finished and paid in full, the website files and code belong completely to you."
+            }
+          ]}
+        />
+      </div>
+
+      <div id="contact" data-webild-section="ContactFormGlassPhoto" data-webild-section-id="ContactFormGlassPhoto-1" data-section="contact">
+        <ContactFormGlassPhoto
+          title="Share your website project,"
+          titleMuted="we reply with clear next steps."
+          labels={{
+            firstName: "First name",
+            lastName: "Last name",
+            email: "Work email",
+            company: "Company",
+            message: "Tell us about your site"
+          }}
+          placeholders={{
+            firstName: "First name",
+            lastName: "Last name",
+            email: "hello@example.com",
+            company: "Your business name",
+            message: "Goals, pages needed, and preferred launch date."
+          }}
+          primaryButton={{
+            text: "Send details"
+          }}
+          note="Or reach us by email or WhatsApp. We reply within one working day."
+          successText="Thanks. We received your project details and will reply within one working day."
+          imageSrc="https://img.b2bpic.net/free-photo/white-modern-working-place-interior-with-light-colored-wooden-wall_176420-6576.jpg?_wi=2"
+          imageAlt="White modern working place interior with light-colored wooden wall"
+          sendingText="Sending..."
+          errorText="Message not sent. Please try again."
+        />
+      </div>
+    </>
+  );
+}

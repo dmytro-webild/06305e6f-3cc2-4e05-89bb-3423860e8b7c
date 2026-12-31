@@ -1,0 +1,109 @@
+import { Outlet } from "react-router-dom";
+import NavbarHairline from "@/components/navbars/NavbarHairline";
+import FooterQuietColumns from "@/components/sections/footer/FooterQuietColumns";
+import { Compass, Hexagon } from "lucide-react";
+
+export default function Layout() {
+  return (
+    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="default" data-card="glass" data-pattern="none">
+      <header data-webild-section="Header">
+        <NavbarHairline
+          brand="AXIS AGENT"
+          logoIcon={Hexagon}
+          navItems={[
+            {
+              name: "About",
+              href: "#about"
+            },
+            {
+              name: "Services",
+              href: "#services"
+            },
+            {
+              name: "Pricing",
+              href: "#pricing"
+            },
+            {
+              name: "FAQ",
+              href: "#faq"
+            }
+          ]}
+          primaryButton={{
+            text: "Start a project",
+            href: "#contact"
+          }}
+          logoSrc="https://storage.googleapis.com/webild/generated/logos/06305e6f-3cc2-4e05-89bb-3423860e8b7c-1798749333153.svg"
+        />
+      </header>
+      <main className="flex-grow" data-button="default" data-card="glass" data-pattern="none">
+        <Outlet />
+      </main>
+      <footer data-webild-section="Footer" id="footer" data-section="footer">
+        <FooterQuietColumns
+          brand="AXIS AGENT"
+          brandIcon={Compass}
+          description="Custom website design and development for growing businesses, with clear packages and direct project communication."
+          columns={[
+            {
+              title: "Studio",
+              items: [
+                {
+                  label: "About",
+                  href: "#about"
+                },
+                {
+                  label: "Services",
+                  href: "#services"
+                },
+                {
+                  label: "Pricing",
+                  href: "#pricing"
+                },
+                {
+                  label: "FAQ",
+                  href: "#faq"
+                }
+              ]
+            },
+            {
+              title: "Contact",
+              items: [
+                {
+                  label: "Client reviews",
+                  href: "#testimonial"
+                },
+                {
+                  label: "Start a project",
+                  href: "#contact"
+                },
+                {
+                  label: "Email us",
+                  href: "#contact"
+                },
+                {
+                  label: "WhatsApp",
+                  href: "#contact"
+                }
+              ]
+            },
+            {
+              title: "Legal",
+              items: [
+                {
+                  label: "Privacy policy",
+                  href: "#"
+                },
+                {
+                  label: "Terms of service",
+                  href: "#"
+                }
+              ]
+            }
+          ]}
+          copyright="© 2026 AXIS AGENT"
+          logoSrc="https://storage.googleapis.com/webild/generated/logos/06305e6f-3cc2-4e05-89bb-3423860e8b7c-1798749333153.svg"
+        />
+      </footer>
+    </div>
+  );
+}
