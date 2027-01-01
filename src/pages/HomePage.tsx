@@ -38,6 +38,9 @@ export default function HomePage() {
             text: "View pricing",
             href: "#pricing"
           }}
+          whatsappButton={{
+            text: "Get More Information"
+          }}
           images={[
             {
               title: "Watch Maison",
@@ -424,28 +427,31 @@ export default function HomePage() {
           title="Share your website project,"
           titleMuted="we reply with clear next steps."
           labels={{
-            firstName: "First name",
-            lastName: "Last name",
+            name: "Full name",
             email: "Work email",
-            company: "Company",
-            message: "Tell us about your site"
+            budget: "Estimated budget",
+            timeline: "Preferred timeline",
+            requirements: "Project requirements"
           }}
           placeholders={{
-            firstName: "First name",
-            lastName: "Last name",
+            name: "Your name",
             email: "hello@example.com",
-            company: "Your business name",
-            message: "Goals, pages needed, and preferred launch date."
+            budget: "Select a budget range",
+            timeline: "Select a timeline",
+            requirements: "Goals, pages needed, key features, and preferred launch date."
           }}
           primaryButton={{
-            text: "Send details"
+            text: "Send project details"
           }}
-          note="Or reach us by email or WhatsApp. We reply within one working day."
+          whatsAppButton={{
+            text: "Get More Information"
+          }}
+          note="Or reach us directly via WhatsApp for more information. We reply within one working day."
           successText="Thanks. We received your project details and will reply within one working day."
           imageSrc="https://img.b2bpic.net/free-photo/white-modern-working-place-interior-with-light-colored-wooden-wall_176420-6576.jpg?_wi=2"
           imageAlt="White modern working place interior with light-colored wooden wall"
           sendingText="Sending..."
-          errorText="Message not sent. Please try again."
+          errorText="Enquiry not sent. Please try again."
         />
       </div>
     </>

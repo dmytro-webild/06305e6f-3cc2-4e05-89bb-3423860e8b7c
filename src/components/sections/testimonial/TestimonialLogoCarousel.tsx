@@ -8,6 +8,7 @@ import { twMerge } from "tailwind-merge";
 import { Box, ChevronLeft, ChevronRight, Hexagon, Layers, Triangle, type LucideIcon } from "lucide-react";
 import AppearOnScroll from "@/components/animation/AppearOnScroll";
 import TwoToneSweepTitle from "@/components/kit/TwoToneSweepTitle";
+import { useEnquiryModal } from "@/components/contact/enquiryModalState";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -44,6 +45,7 @@ const TestimonialLogoCarousel = ({
   className,
 }: TestimonialLogoCarouselProps) => {
   const [emblaRef, emblaApi] = useEmblaCarousel({ align: "start", containScroll: "trimSnaps", duration: 24 });
+  const enquiryModal = useEnquiryModal();
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(false);
   const [selected, setSelected] = useState(0);
@@ -84,7 +86,16 @@ const TestimonialLogoCarousel = ({
             {description && <p className="mt-4 max-w-[34rem] text-balance text-[length:var(--text-body-lg)] text-muted-foreground">{description}</p>}
           </div>
           {secondaryButton && (
-            <a href={secondaryButton.href} className="btn-secondary inline-flex h-11 shrink-0 items-center whitespace-nowrap rounded-[var(--radius-button)] px-5 text-[length:var(--text-small)]">
+            <a
+              href={secondaryButton.href}
+              onClick={(e) => {
+                if (enquiryModal && secondaryButton.href === "#contact") {
+                  e.preventDefault();
+                  enquiryModal.openEnquiry();
+                }
+              }}
+              className="btn-secondary inline-flex h-11 shrink-0 items-center whitespace-nowrap rounded-[var(--radius-button)] px-5 text-[length:var(--text-small)]"
+            >
               {secondaryButton.text}
             </a>
           )}

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowRight, Maximize2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Maximize2, MessageCircle } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import TwoToneSweepTitle from "@/components/kit/TwoToneSweepTitle";
@@ -13,10 +13,13 @@ import TemplatePreviewModal, {
 import TemplateVideo from "@/components/hero/TemplateVideo";
 import Media from "@/components/kit/Media";
 import { isVideoSrc } from "@/components/kit/mediaSrc";
+import { useEnquiryModal } from "@/components/contact/enquiryModalState";
+import { buildWhatsAppHref } from "@/utils/enquiryConfig";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 type Button = { text: string; href: string };
+type WhatsAppButton = { text: string; href?: string };
 type HeroImage = TemplatePreviewItem;
 
 type HeroBadgeCenteredProps = {
@@ -26,6 +29,7 @@ type HeroBadgeCenteredProps = {
   description?: string;
   primaryButton?: Button;
   secondaryButton?: Button;
+  whatsappButton?: WhatsAppButton;
   images?: HeroImage[];
   introDelay?: number;
   ariaLabel?: string;
@@ -39,6 +43,7 @@ const HeroBadgeCentered = ({
   description = "Fast, clear websites built to grow your business. Send your project details by email or WhatsApp.",
   primaryButton = { text: "Send project details", href: "#contact" },
   secondaryButton = { text: "View pricing", href: "#pricing" },
+  whatsappButton,
   images = [],
   introDelay = 0,
   ariaLabel,
@@ -46,6 +51,8 @@ const HeroBadgeCentered = ({
 }: HeroBadgeCenteredProps) => {
   const reduce = useReducedMotion();
   const [previewIndex, setPreviewIndex] = useState<number | null>(null);
+  const enquiryModal = useEnquiryModal();
+  const resolvedWhatsAppHref = whatsappButton?.href ?? buildWhatsAppHref();
 
   const fadeUp = (step: number) =>
     reduce
@@ -153,26 +160,57 @@ const HeroBadgeCentered = ({
               </motion.p>
             )}
 
-            {(primaryButton || secondaryButton) && (
+            {(primaryButton || secondaryButton || whatsappButton) && (
               <motion.div
                 {...fadeUp(2)}
-                className="mt-9 flex flex-wrap items-center justify-start gap-3"
+                className="mt-9 flex flex-col items-start gap-3"
               >
-                {primaryButton && (
-                  <a
-                    href={primaryButton.href}
-                    className="btn-primary inline-flex h-12 items-center gap-2 rounded-[var(--radius-button)] px-6 text-[length:var(--text-small)]"
-                  >
-                    {primaryButton.text}
-                    <ArrowRight aria-hidden="true" strokeWidth={1.75} className="size-4" />
-                  </a>
+                {(primaryButton || secondaryButton) && (
+                  <div className="flex flex-wrap items-center justify-start gap-3">
+                    {primaryButton && (
+                      <a
+                        href={primaryButton.href}
+                        onClick={(e) => {
+                          if (enquiryModal && primaryButton.href === "#contact") {
+                            e.preventDefault();
+                            enquiryModal.openEnquiry();
+                          }
+                        }}
+                        className="btn-primary inline-flex h-12 items-center gap-2 rounded-[var(--radius-button)] px-6 text-[length:var(--text-small)]"
+                      >
+                        {primaryButton.text}
+                        <ArrowRight aria-hidden="true" strokeWidth={1.75} className="size-4" />
+                      </a>
+                    )}
+                    {secondaryButton && (
+                      <a
+                        href={secondaryButton.href}
+                        className="btn-secondary inline-flex h-12 items-center rounded-[var(--radius-button)] px-6 text-[length:var(--text-small)]"
+                      >
+                        {secondaryButton.text}
+                      </a>
+                    )}
+                  </div>
                 )}
-                {secondaryButton && (
+                {whatsappButton && (
                   <a
-                    href={secondaryButton.href}
-                    className="btn-secondary inline-flex h-12 items-center rounded-[var(--radius-button)] px-6 text-[length:var(--text-small)]"
+                    href={resolvedWhatsAppHref ?? "#contact"}
+                    {...(resolvedWhatsAppHref
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                    className="btn-secondary group inline-flex h-11 items-center gap-2.5 rounded-[var(--radius-button)] px-5 text-[length:var(--text-small)]"
                   >
-                    {secondaryButton.text}
+                    <MessageCircle
+                      aria-hidden="true"
+                      strokeWidth={1.7}
+                      className="size-4 text-accent transition-colors duration-300 group-hover:text-primary-foreground"
+                    />
+                    <span>{whatsappButton.text}</span>
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      strokeWidth={1.65}
+                      className="size-3.5 text-muted-foreground transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary-foreground"
+                    />
                   </a>
                 )}
               </motion.div>

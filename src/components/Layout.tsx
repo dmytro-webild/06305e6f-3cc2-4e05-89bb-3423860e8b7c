@@ -1,9 +1,21 @@
 import { Outlet } from "react-router-dom";
 import NavbarHairline from "@/components/navbars/NavbarHairline";
 import FooterQuietColumns from "@/components/sections/footer/FooterQuietColumns";
+import { EnquiryModalProvider } from "@/components/contact/EnquiryModalContext";
+import { useEnquiryModal } from "@/components/contact/enquiryModalState";
+import { buildWhatsAppHref } from "@/utils/enquiryConfig";
 import { Compass, Hexagon } from "lucide-react";
 
-export default function Layout() {
+function LayoutShell() {
+  const enquiryModal = useEnquiryModal();
+  const whatsAppHref = buildWhatsAppHref();
+
+  const handleOpenEnquiry = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!enquiryModal) return;
+    e.preventDefault();
+    enquiryModal.openEnquiry();
+  };
+
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="default" data-card="glass" data-pattern="none">
       <header data-webild-section="Header">
@@ -34,7 +46,8 @@ export default function Layout() {
           ]}
           primaryButton={{
             text: "Start a project",
-            href: "#contact"
+            href: "#contact",
+            onClick: handleOpenEnquiry
           }}
           logoSrc="https://storage.googleapis.com/webild/generated/logos/06305e6f-3cc2-4e05-89bb-3423860e8b7c-1798749333153.svg"
         />
@@ -82,15 +95,18 @@ export default function Layout() {
                 },
                 {
                   label: "Start a project",
-                  href: "#contact"
+                  href: "#contact",
+                  onClick: handleOpenEnquiry
                 },
                 {
                   label: "Email us",
-                  href: "#contact"
+                  href: "#contact",
+                  onClick: handleOpenEnquiry
                 },
                 {
                   label: "WhatsApp",
-                  href: "#contact"
+                  href: whatsAppHref ?? "#contact",
+                  external: Boolean(whatsAppHref)
                 }
               ]
             },
@@ -113,5 +129,13 @@ export default function Layout() {
         />
       </footer>
     </div>
+  );
+}
+
+export default function Layout() {
+  return (
+    <EnquiryModalProvider>
+      <LayoutShell />
+    </EnquiryModalProvider>
   );
 }
