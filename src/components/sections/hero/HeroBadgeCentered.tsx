@@ -1,17 +1,21 @@
 "use client";
 
+import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Maximize2 } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import TwoToneSweepTitle from "@/components/kit/TwoToneSweepTitle";
 import AnimatedRobotStage from "@/components/hero/AnimatedRobotStage";
+import TemplatePreviewModal, {
+  type TemplatePreviewItem,
+} from "@/components/hero/TemplatePreviewModal";
 import Media from "@/components/kit/Media";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 type Button = { text: string; href: string };
-type HeroImage = { imageSrc: string; imageAlt?: string };
+type HeroImage = TemplatePreviewItem;
 
 type HeroBadgeCenteredProps = {
   badge?: { label?: string; text: string; href?: string };
@@ -39,6 +43,7 @@ const HeroBadgeCentered = ({
   className,
 }: HeroBadgeCenteredProps) => {
   const reduce = useReducedMotion();
+  const [previewIndex, setPreviewIndex] = useState<number | null>(null);
 
   const fadeUp = (step: number) =>
     reduce
@@ -205,7 +210,12 @@ const HeroBadgeCentered = ({
                 "linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%)",
             }}
           >
-            <div className="flex w-max animate-marquee-horizontal hover:[animation-play-state:paused]">
+            <div
+              className={cn(
+                "flex w-max animate-marquee-horizontal hover:[animation-play-state:paused]",
+                previewIndex !== null && "[animation-play-state:paused]",
+              )}
+            >
               {[0, 1].map((copyIdx) => (
                 <div
                   key={`marquee-copy-${copyIdx}`}
@@ -213,22 +223,53 @@ const HeroBadgeCentered = ({
                   className="flex shrink-0 gap-4 pr-4"
                 >
                   {images.map((image, idx) => (
-                    <div
+                    <button
                       key={`${copyIdx}-${image.imageSrc}-${idx}`}
-                      className="kit-card-sheen group relative h-[9.5rem] w-[16rem] shrink-0 overflow-hidden rounded-[var(--radius-image)] bg-card shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--titanium-highlight)_12%,transparent)] sm:h-[11rem] sm:w-[19rem]"
+                      type="button"
+                      tabIndex={copyIdx === 1 ? -1 : undefined}
+                      onClick={() => setPreviewIndex(idx)}
+                      aria-label={
+                        image.title
+                          ? `Preview ${image.title}${image.category ? ` (${image.category})` : ""}`
+                          : `Preview ${image.imageAlt ?? `template ${idx + 1}`}`
+                      }
+                      className="kit-card-sheen group relative h-[9.5rem] w-[16rem] shrink-0 cursor-pointer overflow-hidden rounded-[var(--radius-image)] bg-card text-left shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--titanium-highlight)_12%,transparent)] transition-shadow duration-500 hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--accent)_48%,transparent)] focus-visible:outline-none focus-visible:shadow-[inset_0_0_0_1px_var(--accent)] sm:h-[11rem] sm:w-[19rem]"
                     >
                       <Media
                         src={image.imageSrc}
-                        alt={image.imageAlt ?? "Portfolio website preview"}
+                        alt={image.imageAlt ?? "Website template preview"}
                         loading={copyIdx === 0 && idx < 4 ? "eager" : "lazy"}
                         decoding="async"
-                        className="h-full w-full object-cover opacity-80 transition-[transform,opacity,filter] duration-700 [filter:saturate(0.65)_contrast(1.04)_brightness(0.88)] group-hover:scale-105 group-hover:opacity-100 group-hover:[filter:saturate(0.95)_contrast(1.06)_brightness(0.96)]"
+                        className="h-full w-full object-cover opacity-85 transition-[transform,opacity,filter] duration-700 [filter:saturate(0.75)_contrast(1.04)_brightness(0.86)] group-hover:scale-105 group-hover:opacity-100 group-hover:[filter:saturate(1)_contrast(1.06)_brightness(0.98)]"
                       />
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--titanium-highlight)_12%,transparent)]"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/88 via-background/18 to-transparent opacity-75 transition-opacity duration-500 group-hover:opacity-95"
                       />
-                    </div>
+                      {(image.title || image.category) && (
+                        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3">
+                          <div className="min-w-0">
+                            {image.category && (
+                              <p className="truncate text-[length:var(--text-label)] uppercase leading-tight tracking-[var(--label-tracking)] text-accent">
+                                {image.category}
+                              </p>
+                            )}
+                            {image.title && (
+                              <p className="mt-0.5 truncate text-[length:var(--text-small)] font-medium leading-tight text-foreground">
+                                {image.title}
+                              </p>
+                            )}
+                          </div>
+                          <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-card/80 text-foreground/90 backdrop-blur-md shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--titanium-highlight)_18%,transparent)] transition-all duration-300 group-hover:bg-accent group-hover:text-accent-foreground">
+                            <Maximize2 className="size-3.5" strokeWidth={1.75} aria-hidden />
+                          </span>
+                        </div>
+                      )}
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--titanium-highlight)_12%,transparent)] transition-shadow duration-500 group-hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--accent)_42%,transparent)]"
+                      />
+                    </button>
                   ))}
                 </div>
               ))}
@@ -236,6 +277,13 @@ const HeroBadgeCentered = ({
           </div>
         </motion.div>
       )}
+
+      <TemplatePreviewModal
+        items={images}
+        activeIndex={previewIndex}
+        onClose={() => setPreviewIndex(null)}
+        onSelectIndex={setPreviewIndex}
+      />
     </section>
   );
 };
