@@ -67,11 +67,10 @@ export default function HomePage() {
               imageAlt: "Coastal villas and residences real estate website template"
             },
             {
-              title: "Web Agency",
-              category: "Portfolio",
+              title: "Creative Portfolio",
+              category: "Creative Portfolio",
               imageSrc: "https://storage.googleapis.com/webild/default/templates/web-design-studio-16-10.webp?v=2026110902",
-              previewSrc: "https://videos.pexels.com/video-files/6258096/6258096-hd_1280_720_25fps.mp4",
-              imageAlt: "Creative web agency portfolio website template"
+              imageAlt: "Creative portfolio website template"
             },
             {
               title: "Car Showroom",
@@ -92,7 +91,8 @@ export default function HomePage() {
               category: "Luxury",
               imageSrc: "https://storage.googleapis.com/webild/default/templates/web-design-studio/wall/essentia-safari.mp4",
               previewSrc: "https://storage.googleapis.com/webild/default/templates/web-design-studio/wall/essentia-safari.mp4",
-              imageAlt: "Essentia Safari luxury travel website template"
+              imageAlt: "Essentia Safari luxury travel website template",
+              fit: "cover"
             },
             {
               title: "Joe's Coffee",

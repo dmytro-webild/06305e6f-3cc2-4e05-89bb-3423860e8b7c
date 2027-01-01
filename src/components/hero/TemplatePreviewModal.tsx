@@ -15,6 +15,7 @@ export type TemplatePreviewItem = {
   title?: string;
   category?: string;
   previewSrc?: string;
+  fit?: "contain" | "cover";
 };
 
 type TemplatePreviewModalProps = {
@@ -131,6 +132,8 @@ const TemplatePreviewModal = ({
     onSelectIndex((activeIndex + 1) % items.length);
   };
 
+  const isFull = activeItem?.fit === "cover";
+
   return createPortal(
     <AnimatePresence>
       {open && activeItem && activeIndex !== null && (
@@ -139,26 +142,30 @@ const TemplatePreviewModal = ({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: reduce ? 0 : 0.28, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: reduce ? 0 : 0.2, ease: [0.16, 1, 0.3, 1] }}
           onClick={onClose}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-deep/92 p-3 backdrop-blur-xl sm:p-5 lg:p-7"
+          className={`fixed inset-0 z-[100] flex items-center justify-center bg-deep/95 ${
+            isFull ? "p-0" : "p-3 sm:p-5 lg:p-7"
+          }`}
         >
           <motion.div
             ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-label={activeItem.category ? `${activeItem.category} template preview` : "Template preview"}
-            initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 12 }}
+            initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 8 }}
-            transition={{ duration: reduce ? 0 : 0.38, ease: [0.16, 1, 0.3, 1] }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.98, y: 6 }}
+            transition={{ duration: reduce ? 0 : 0.28, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="kit-card relative flex h-full w-full max-w-[1440px] flex-col overflow-hidden rounded-[var(--radius-card)] bg-background shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--titanium-highlight)_16%,transparent),0_40px_120px_-24px_rgba(0,0,0,0.95)]"
+            className={`relative flex h-full w-full flex-col overflow-hidden bg-background shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--titanium-highlight)_14%,transparent),0_40px_120px_-24px_rgba(0,0,0,0.95)] ${
+              isFull ? "max-w-none rounded-none" : "max-w-[1440px] rounded-[var(--radius-card)]"
+            }`}
           >
             <div aria-hidden="true" className="studio-hairline absolute inset-x-0 top-0 z-10 h-px opacity-80" />
 
             {/* Top chrome bar */}
-            <div className="flex shrink-0 items-center justify-between gap-2 border-b border-border/70 bg-card/85 px-3 py-2.5 backdrop-blur-md sm:gap-3 sm:px-5 sm:py-3">
+            <div className="flex shrink-0 items-center justify-between gap-2 border-b border-border/70 bg-card px-3 py-2.5 sm:gap-3 sm:px-5 sm:py-3">
               <div className="flex min-w-0 items-center gap-3">
                 <div className="hidden items-center gap-1.5 sm:flex" aria-hidden="true">
                   <span className="size-2.5 rounded-full bg-foreground/15" />
@@ -225,21 +232,31 @@ const TemplatePreviewModal = ({
                   initial={reduce ? { opacity: 1 } : { opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={reduce ? { opacity: 1 } : { opacity: 0 }}
-                  transition={{ duration: reduce ? 0 : 0.25, ease: [0.16, 1, 0.3, 1] }}
-                  className="relative flex h-full w-full items-center justify-center p-2 sm:p-4"
+                  transition={{ duration: reduce ? 0 : 0.18, ease: [0.16, 1, 0.3, 1] }}
+                  className={`relative flex h-full w-full items-center justify-center ${
+                    isFull ? "p-0" : "p-2 sm:p-4"
+                  }`}
                 >
                   {activeItem.previewSrc && isVideoSrc(activeItem.previewSrc) ? (
                     <TemplateVideo
                       src={activeItem.previewSrc}
                       poster={isVideoSrc(activeItem.imageSrc) ? undefined : activeItem.imageSrc}
                       alt={activeItem.imageAlt ?? `${activeItem.title ?? "Website"} live preview`}
-                      className="h-full w-full rounded-[var(--radius-image)] bg-background object-contain shadow-[0_20px_60px_-20px_rgba(0,0,0,0.85)]"
+                      className={`h-full w-full bg-background ${
+                        isFull
+                          ? "rounded-none object-cover object-center"
+                          : "rounded-[var(--radius-image)] object-contain"
+                      }`}
                     />
                   ) : isVideoSrc(activeItem.imageSrc) ? (
                     <TemplateVideo
                       src={activeItem.imageSrc}
                       alt={activeItem.imageAlt ?? `${activeItem.title ?? "Website"} live preview`}
-                      className="h-full w-full rounded-[var(--radius-image)] bg-background object-contain shadow-[0_20px_60px_-20px_rgba(0,0,0,0.85)]"
+                      className={`h-full w-full bg-background ${
+                        isFull
+                          ? "rounded-none object-cover object-center"
+                          : "rounded-[var(--radius-image)] object-contain"
+                      }`}
                     />
                   ) : (
                     <Media
@@ -247,7 +264,11 @@ const TemplatePreviewModal = ({
                       alt={activeItem.imageAlt ?? `${activeItem.title ?? "Website"} template preview`}
                       loading="eager"
                       decoding="async"
-                      className="h-full w-full rounded-[var(--radius-image)] object-contain shadow-[0_20px_60px_-20px_rgba(0,0,0,0.85)]"
+                      className={`h-full w-full ${
+                        isFull
+                          ? "rounded-none object-cover object-center"
+                          : "rounded-[var(--radius-image)] object-contain"
+                      }`}
                     />
                   )}
                 </motion.div>
@@ -256,7 +277,7 @@ const TemplatePreviewModal = ({
 
             {/* Bottom minimal bar */}
             {items.length > 1 && (
-              <div className="flex shrink-0 items-center justify-between gap-4 border-t border-border/70 bg-card/85 px-4 py-3 backdrop-blur-md sm:justify-center sm:px-5">
+              <div className="flex shrink-0 items-center justify-between gap-4 border-t border-border/70 bg-card px-4 py-3 sm:justify-center sm:px-5">
                 <span className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground tabular-nums sm:hidden">
                   {String(activeIndex + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
                 </span>
