@@ -5,6 +5,10 @@
  * buttons and the footer WhatsApp link, set BUSINESS_WHATSAPP_NUMBER to the
  * full international number using digits only (e.g. "447700900123").
  */
+export const BUSINESS_EMAIL = "anyaxis.official@gmail.com";
+
+export const EMAIL_PREFILL_SUBJECT = "Website Project Enquiry";
+
 export const BUSINESS_WHATSAPP_NUMBER = "";
 
 export const WHATSAPP_PREFILL_MESSAGE =
@@ -25,6 +29,15 @@ export const TIMELINE_OPTIONS = [
   "2+ months",
   "Flexible",
 ] as const;
+
+export function buildEmailHref(
+  email: string = BUSINESS_EMAIL,
+  subject: string = EMAIL_PREFILL_SUBJECT,
+): string {
+  const trimmed = email.trim();
+  if (!subject.trim()) return `mailto:${trimmed}`;
+  return `mailto:${trimmed}?subject=${encodeURIComponent(subject.trim())}`;
+}
 
 export function buildWhatsAppHref(
   phone: string = BUSINESS_WHATSAPP_NUMBER,

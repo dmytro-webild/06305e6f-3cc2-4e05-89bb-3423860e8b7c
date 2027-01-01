@@ -15,7 +15,9 @@ import { twMerge } from "tailwind-merge";
 import { useSiteForm } from "@/components/kit/submitForm";
 import {
   BUDGET_OPTIONS,
+  BUSINESS_EMAIL,
   TIMELINE_OPTIONS,
+  buildEmailHref,
   buildWhatsAppHref,
 } from "@/utils/enquiryConfig";
 
@@ -403,6 +405,16 @@ const ProjectEnquiryFormInner = ({
           {form.failed ? errorText : note}
         </motion.p>
       </AnimatePresence>
+
+      <p className="text-center text-[length:var(--text-small)] text-muted-foreground">
+        Or email{" "}
+        <a
+          href={buildEmailHref()}
+          className="btn-link pb-0.5 text-foreground/90 transition-colors duration-[var(--dur-fast)] hover:text-accent"
+        >
+          {BUSINESS_EMAIL}
+        </a>
+      </p>
     </form>
   );
 };
