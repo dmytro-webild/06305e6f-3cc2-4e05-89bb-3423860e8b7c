@@ -1,9 +1,12 @@
+"use client";
+
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import TwoToneSweepTitle from "@/components/kit/TwoToneSweepTitle";
-import CardCylinder from "@/components/animation/CardCylinder";
+import AnimatedRobotStage from "@/components/hero/AnimatedRobotStage";
+import Media from "@/components/kit/Media";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -23,97 +26,214 @@ type HeroBadgeCenteredProps = {
   className?: string;
 };
 
-const DEFAULT_IMAGES: HeroImage[] = [
-  { imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/default/templates/web-agency-2/shot-1.webp", imageAlt: "Product screen on a laptop" },
-  { imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/default/templates/web-agency-2/shot-3.webp", imageAlt: "Website page on a display" },
-  { imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/default/templates/web-agency-2/shot-4.webp", imageAlt: "App screens side by side" },
-  { imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/default/templates/web-agency-2/shot-7.webp", imageAlt: "Dashboard on a screen" },
-  { imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/default/templates/web-agency-2/shot-8.webp", imageAlt: "Product page in a browser" },
-  { imageSrc: "https://storage.googleapis.com/webild/default/templates/web-agency-2/projectnew1.webp", imageAlt: "Project screens on a desk" },
-  { imageSrc: "https://storage.googleapis.com/webild/default/templates/web-agency-2/projectnew2.webp", imageAlt: "Website layout in close up" },
-  { imageSrc: "https://storage.googleapis.com/webild/default/templates/web-agency-2/projectnew3.webp", imageAlt: "Brand pages on a screen" },
-];
-
 const HeroBadgeCentered = ({
-  badge = { label: "New", text: "Weekly reports for every client", href: "#" },
-  title = "Your busywork, running on its own.",
+  badge = { label: "Studio", text: "Custom web design and development", href: "#services" },
+  title = "Websites built to win more work",
   titleMuted,
-  description = "We build and run the systems behind growing teams, so the work between your tools gets done.",
-  primaryButton = { text: "Book a call", href: "#contact" },
-  secondaryButton = { text: "See how it works", href: "#process" },
-  images = DEFAULT_IMAGES,
+  description = "Fast, clear websites built to grow your business. Send your project details by email or WhatsApp.",
+  primaryButton = { text: "Send project details", href: "#contact" },
+  secondaryButton = { text: "View pricing", href: "#pricing" },
+  images = [],
   introDelay = 0,
   ariaLabel,
   className,
 }: HeroBadgeCenteredProps) => {
   const reduce = useReducedMotion();
-  const fade = (step: number) =>
+
+  const fadeUp = (step: number) =>
     reduce
       ? {}
       : {
-          initial: { opacity: 0 },
-          animate: { opacity: 1 },
-          transition: { duration: 1.3, ease: [0.16, 1, 0.3, 1] as const, delay: introDelay + step * 0.12 },
+          initial: { opacity: 0, y: 18 },
+          animate: { opacity: 1, y: 0 },
+          transition: {
+            duration: 1.05,
+            ease: [0.16, 1, 0.3, 1] as const,
+            delay: introDelay + step * 0.11,
+          },
         };
 
   return (
-    <section aria-label={ariaLabel ?? title} className={cn("relative flex flex-col overflow-x-clip", className)}>
-      <div className="relative z-10 mx-auto flex w-[min(var(--container),40rem)] flex-col items-center pt-28 text-center lg:pt-32">
-        {badge?.text && (
-          <motion.a
-            href={badge.href ?? "#"}
-            {...fade(0)}
-            className="flex max-w-full items-center gap-2 rounded-full bg-background/40 py-1.5 pl-1.5 pr-3 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--foreground)_10%,transparent)]"
-          >
-            {badge.label && (
-              <div className="kit-chip shrink-0 rounded-full px-2 py-0.5">
-                <p className="text-[length:var(--text-label)] uppercase leading-tight tracking-[var(--label-tracking)]">{badge.label}</p>
+    <section
+      aria-label={ariaLabel ?? title}
+      className={cn("relative flex flex-col overflow-x-clip bg-background", className)}
+    >
+      {/* Full-viewport asymmetric studio hero matching reference composition */}
+      <div className="relative flex min-h-[min(100svh,56rem)] w-full items-end lg:items-center">
+        {/* Right-anchored pure-2D animated robot stage */}
+        <AnimatedRobotStage className="absolute inset-0 h-full w-full" />
+
+        {/* Left-anchored editorial content inside obsidian negative space */}
+        <div className="relative z-10 mx-auto w-[var(--container)] pb-14 pt-[clamp(22rem,92vw,30rem)] lg:pb-20 lg:pt-32">
+          <div className="flex max-w-[35rem] flex-col items-start text-left">
+            {badge?.text && (
+              <motion.a
+                href={badge.href ?? "#"}
+                {...fadeUp(0)}
+                className="group inline-flex max-w-full items-center gap-2.5 rounded-full bg-card/70 py-1.5 pl-1.5 pr-3.5 backdrop-blur-md shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--titanium-highlight)_14%,transparent)] transition-[border-color,box-shadow] duration-300 hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--accent)_42%,transparent)]"
+              >
+                {badge.label && (
+                  <div className="kit-chip inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5">
+                    <span
+                      aria-hidden="true"
+                      className="size-1.5 rounded-full bg-accent animate-signal-dot"
+                    />
+                    <p className="text-[length:var(--text-label)] uppercase leading-tight tracking-[var(--label-tracking)]">
+                      {badge.label}
+                    </p>
+                  </div>
+                )}
+                <p className="min-w-0 truncate text-[length:var(--text-small)] leading-tight text-foreground/90">
+                  {badge.text}
+                </p>
+                <ArrowRight
+                  aria-hidden="true"
+                  strokeWidth={1.5}
+                  className="size-3.5 shrink-0 text-accent transition-transform duration-300 group-hover:translate-x-0.5"
+                />
+              </motion.a>
+            )}
+
+            <TwoToneSweepTitle
+              tag="h1"
+              title={title}
+              muted={titleMuted}
+              delay={introDelay}
+              className="mt-7 w-full text-[length:var(--text-display)] font-normal leading-[1.04] tracking-[var(--heading-tracking)] text-foreground"
+            />
+
+            {/* Minimal pure-2D hairline accent echoing the visor horizon wave */}
+            <motion.div
+              aria-hidden="true"
+              {...(reduce
+                ? {}
+                : {
+                    initial: { scaleX: 0, opacity: 0 },
+                    animate: { scaleX: 1, opacity: 1 },
+                    transition: { duration: 1.1, ease: [0.16, 1, 0.3, 1] as const, delay: introDelay + 0.35 },
+                  })}
+              className="mt-6 flex origin-left items-center gap-3"
+            >
+              <div className="h-px w-20 bg-gradient-to-r from-accent via-foreground/70 to-transparent" />
+              <div className="flex items-center gap-1">
+                {[0.38, 0.72, 1, 0.58, 0.32].map((h, idx) => (
+                  <motion.span
+                    key={idx}
+                    animate={
+                      reduce
+                        ? undefined
+                        : { scaleY: [0.45, h, 0.38, Math.min(1, h * 0.9), 0.45] }
+                    }
+                    transition={{
+                      duration: 2.1 + idx * 0.24,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                      delay: idx * 0.14,
+                    }}
+                    className="h-3.5 w-[1.5px] origin-center rounded-full bg-accent/80"
+                  />
+                ))}
               </div>
-            )}
-            <p className="min-w-0 truncate text-[length:var(--text-small)] leading-tight text-foreground/90">{badge.text}</p>
-            <ArrowRight aria-hidden="true" strokeWidth={1.5} className="size-3.5 shrink-0 text-foreground/80" />
-          </motion.a>
-        )}
+              <div className="h-px w-10 bg-gradient-to-r from-accent/40 to-transparent" />
+            </motion.div>
 
-        <TwoToneSweepTitle
-          tag="h1"
-          title={title}
-          muted={titleMuted}
-          delay={introDelay}
-          className="mt-5 w-full text-[length:var(--text-display)] font-medium leading-[1.08] tracking-[var(--heading-tracking)]"
-        />
-
-        {description && (
-          <motion.p {...fade(1)} className="mt-5 max-w-[36rem] text-balance text-[length:var(--text-body-lg)] leading-relaxed text-foreground/85">
-            {description}
-          </motion.p>
-        )}
-
-        {(primaryButton || secondaryButton) && (
-          <motion.div {...fade(2)} className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            {primaryButton && (
-              <a href={primaryButton.href} className="btn-primary inline-flex h-11 items-center px-4 rounded-[var(--radius-button)] text-[length:var(--text-small)]">
-                {primaryButton.text}
-              </a>
+            {description && (
+              <motion.p
+                {...fadeUp(1)}
+                className="mt-6 max-w-[30rem] text-balance text-[length:var(--text-body-lg)] leading-relaxed text-muted-foreground"
+              >
+                {description}
+              </motion.p>
             )}
-            {secondaryButton && (
-              <a href={secondaryButton.href} className="btn-secondary inline-flex h-11 items-center px-4 rounded-[var(--radius-button)] text-[length:var(--text-small)]">
-                {secondaryButton.text}
-              </a>
+
+            {(primaryButton || secondaryButton) && (
+              <motion.div
+                {...fadeUp(2)}
+                className="mt-9 flex flex-wrap items-center justify-start gap-3"
+              >
+                {primaryButton && (
+                  <a
+                    href={primaryButton.href}
+                    className="btn-primary inline-flex h-12 items-center gap-2 rounded-[var(--radius-button)] px-6 text-[length:var(--text-small)]"
+                  >
+                    {primaryButton.text}
+                    <ArrowRight aria-hidden="true" strokeWidth={1.75} className="size-4" />
+                  </a>
+                )}
+                {secondaryButton && (
+                  <a
+                    href={secondaryButton.href}
+                    className="btn-secondary inline-flex h-12 items-center rounded-[var(--radius-button)] px-6 text-[length:var(--text-small)]"
+                  >
+                    {secondaryButton.text}
+                  </a>
+                )}
+              </motion.div>
             )}
-          </motion.div>
-        )}
+          </div>
+        </div>
+
+        {/* Subtle vertical scroll cue hairline */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-6 right-[var(--gutter)] z-10 hidden flex-col items-center gap-2 lg:flex"
+        >
+          <div className="relative h-14 w-px overflow-hidden bg-foreground/15">
+            <div className="absolute inset-0 bg-gradient-to-b from-accent via-foreground to-transparent animate-scroll-line" />
+          </div>
+        </div>
       </div>
 
+      {/* Smooth pure-2D infinite showcase strip (replaces old 3D CSS cylinder) */}
       {images.length > 0 && (
-        <motion.div {...(reduce ? {} : { initial: { opacity: 0, scale: 0.98 }, animate: { opacity: 1, scale: 1 }, transition: { duration: 1.1, ease: [0.33, 1, 0.68, 1] as const, delay: introDelay + 0.35 } })} className="pointer-events-none mt-[calc(7rem-26.7vw)] w-full pb-6 md:mt-[calc(7rem-8vw)] lg:mt-[calc(8rem-8vw)]">
-          <CardCylinder
-            items={images.map((image) => ({ src: image.imageSrc, alt: image.imageAlt }))}
-            count={12}
-            duration={70}
-            edgeFade={false}
-            cardClassName="rounded-[var(--radius-card)] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--foreground)_8%,transparent)]"
-          />
+        <motion.div
+          {...(reduce
+            ? {}
+            : {
+                initial: { opacity: 0, y: 16 },
+                animate: { opacity: 1, y: 0 },
+                transition: { duration: 1, ease: [0.16, 1, 0.3, 1] as const, delay: introDelay + 0.45 },
+              })}
+          className="relative z-10 w-full border-y border-border/60 bg-background/60 py-5 backdrop-blur-md"
+        >
+          <div
+            className="relative w-full overflow-hidden"
+            style={{
+              maskImage:
+                "linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%)",
+              WebkitMaskImage:
+                "linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%)",
+            }}
+          >
+            <div className="flex w-max animate-marquee-horizontal hover:[animation-play-state:paused]">
+              {[0, 1].map((copyIdx) => (
+                <div
+                  key={`marquee-copy-${copyIdx}`}
+                  aria-hidden={copyIdx === 1 || undefined}
+                  className="flex shrink-0 gap-4 pr-4"
+                >
+                  {images.map((image, idx) => (
+                    <div
+                      key={`${copyIdx}-${image.imageSrc}-${idx}`}
+                      className="kit-card-sheen group relative h-[9.5rem] w-[16rem] shrink-0 overflow-hidden rounded-[var(--radius-image)] bg-card shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--titanium-highlight)_12%,transparent)] sm:h-[11rem] sm:w-[19rem]"
+                    >
+                      <Media
+                        src={image.imageSrc}
+                        alt={image.imageAlt ?? "Portfolio website preview"}
+                        loading={copyIdx === 0 && idx < 4 ? "eager" : "lazy"}
+                        decoding="async"
+                        className="h-full w-full object-cover opacity-80 transition-[transform,opacity,filter] duration-700 [filter:saturate(0.65)_contrast(1.04)_brightness(0.88)] group-hover:scale-105 group-hover:opacity-100 group-hover:[filter:saturate(0.95)_contrast(1.06)_brightness(0.96)]"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--titanium-highlight)_12%,transparent)]"
+                      />
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
         </motion.div>
       )}
     </section>

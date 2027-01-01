@@ -124,6 +124,146 @@
   }
 }
 
+/* Pure 2D Studio Motion Graphics Keyframes */
+@keyframes studio-glow-breathe {
+  0%, 100% {
+    opacity: 0.72;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.94;
+    transform: translate3d(-1.5%, 2%, 0) scale(1.06);
+  }
+}
+
+@keyframes studio-glow-drift {
+  0%, 100% {
+    opacity: 0.28;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.44;
+    transform: translate3d(3%, -2.5%, 0) scale(1.08);
+  }
+}
+
+@keyframes visor-sheen-sweep {
+  0% {
+    transform: translate3d(-380px, -20px, 0) rotate(-18deg);
+    opacity: 0;
+  }
+  16% {
+    opacity: 0.92;
+  }
+  44% {
+    transform: translate3d(420px, 16px, 0) rotate(-18deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(420px, 16px, 0) rotate(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes shell-sheen-sweep {
+  0%, 26% {
+    transform: translate3d(-300px, -16px, 0) rotate(-26deg);
+    opacity: 0;
+  }
+  48% {
+    opacity: 0.65;
+  }
+  72% {
+    transform: translate3d(340px, 24px, 0) rotate(-26deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(340px, 24px, 0) rotate(-26deg);
+    opacity: 0;
+  }
+}
+
+@keyframes rim-glint-travel {
+  0% {
+    stroke-dashoffset: 1000;
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.95;
+  }
+  65% {
+    opacity: 0.95;
+  }
+  82% {
+    stroke-dashoffset: -400;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: -400;
+    opacity: 0;
+  }
+}
+
+@keyframes emblem-glint {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  48% {
+    opacity: 0.92;
+    transform: scale(1.18);
+  }
+  58% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+}
+
+@keyframes orbit-slow-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbit-slow-ccw {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes signal-dot-pulse {
+  0%, 100% {
+    transform: scale(0.92);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 1;
+  }
+}
+
+@keyframes scroll-line-drop {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  65% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 1;
+  }
+  66% {
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    opacity: 0;
+  }
+}
+
 .animate-pulsate {
   animation: pulsate 1.5s infinite;
 }
@@ -133,11 +273,11 @@
 }
 
 .animate-marquee-horizontal {
-  animation: marquee-horizontal 15s linear infinite;
+  animation: marquee-horizontal 36s linear infinite;
 }
 
 .animate-marquee-horizontal-reverse {
-  animation: marquee-horizontal-reverse 15s linear infinite;
+  animation: marquee-horizontal-reverse 36s linear infinite;
 }
 
 .animate-marquee-vertical {
@@ -146,6 +286,63 @@
 
 .animate-marquee-vertical-reverse {
   animation: marquee-vertical-reverse 40s linear infinite;
+}
+
+.animate-studio-glow-breathe {
+  animation: studio-glow-breathe 11s ease-in-out infinite;
+}
+
+.animate-studio-glow-drift {
+  animation: studio-glow-drift 15s ease-in-out infinite;
+}
+
+.animate-visor-sheen {
+  animation: visor-sheen-sweep 7.6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.animate-shell-sheen {
+  animation: shell-sheen-sweep 9.4s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.animate-rim-glint {
+  animation: rim-glint-travel 8.2s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+}
+
+.animate-emblem-glint {
+  animation: emblem-glint 4.8s ease-in-out infinite;
+}
+
+.animate-orbit-cw {
+  animation: orbit-slow-cw 95s linear infinite;
+}
+
+.animate-orbit-ccw {
+  animation: orbit-slow-ccw 128s linear infinite;
+}
+
+.animate-signal-dot {
+  animation: signal-dot-pulse 2.6s ease-in-out infinite;
+}
+
+.animate-scroll-line {
+  animation: scroll-line-drop 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-horizontal,
+  .animate-marquee-horizontal-reverse,
+  .animate-studio-glow-breathe,
+  .animate-studio-glow-drift,
+  .animate-visor-sheen,
+  .animate-shell-sheen,
+  .animate-rim-glint,
+  .animate-emblem-glint,
+  .animate-orbit-cw,
+  .animate-orbit-ccw,
+  .animate-signal-dot,
+  .animate-scroll-line {
+    animation: none;
+  }
 }
 
 @layer components {
