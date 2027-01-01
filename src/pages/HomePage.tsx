@@ -39,36 +39,66 @@ export default function HomePage() {
           }}
           images={[
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/team-diverse-analysts-consultants-reviewing-data-checklists_482257-125957.jpg",
-              imageAlt: "hands drawing on paper layout"
+              title: "Watch Maison",
+              category: "Luxury",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/web-design-studio/poster/watch-maison.jpg",
+              previewSrc: "https://storage.googleapis.com/webild/default/templates/web-design-studio/wall/watch-maison.mp4",
+              imageAlt: "Watch Maison luxury timepiece website template"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/modern-office-space-with-futuristic-decor-furniture_23-2151797617.jpg",
-              imageAlt: "modern office desk with laptop"
+              title: "Bakery",
+              category: "E-commerce",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/web-design-studio/wall/bakery.mp4",
+              previewSrc: "https://storage.googleapis.com/webild/default/templates/web-design-studio/wall/bakery.mp4",
+              imageAlt: "Artisan bakery e-commerce website template"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/white-modern-working-place-interior-with-light-colored-wooden-wall_176420-6576.jpg?_wi=1",
-              imageAlt: "White modern working place interior with light-colored wooden wall"
+              title: "Keel",
+              category: "SaaS",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/web-design-studio/poster/saas-product.jpg",
+              previewSrc: "https://storage.googleapis.com/webild/default/templates/web-design-studio/reel/saas-product.mp4",
+              imageAlt: "Keel SaaS product website template"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/tablet-top-desk-mock-up-with-copy-space_23-2148269864.jpg",
-              imageAlt: "Tablet on top of desk mock-up with copy-space"
+              title: "Seaside Residences",
+              category: "Real Estate",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/web-design-studio/poster/seaside-hotel.jpg",
+              previewSrc: "https://storage.googleapis.com/webild/default/templates/web-design-studio/wall/seaside-hotel.mp4",
+              imageAlt: "Coastal villas and residences real estate website template"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/close-up-hand-writing-map_23-2148666276.jpg",
-              imageAlt: "Close-up hand writing on map"
+              title: "Web Agency",
+              category: "Portfolio",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/web-design-studio-16-10.webp?v=2026110902",
+              imageAlt: "Creative web agency portfolio website template"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/architecture-project-tablet-mockup_23-2148252114.jpg",
-              imageAlt: "Architecture project and tablet mockup"
+              title: "Car Showroom",
+              category: "Luxury",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/web-design-studio/poster/car-showroom.jpg",
+              previewSrc: "https://storage.googleapis.com/webild/default/templates/web-design-studio/wall/car-showroom.mp4",
+              imageAlt: "Luxury automotive showroom website template"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/close-up-sketch-desk_1098-2086.jpg",
-              imageAlt: "Close-up of sketch on desk"
+              title: "Soda Brand",
+              category: "E-commerce",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/web-design-studio/poster/prebiotic-soda.jpg",
+              previewSrc: "https://storage.googleapis.com/webild/default/templates/web-design-studio/wall/prebiotic-soda.mp4",
+              imageAlt: "Weeby soda brand e-commerce website template"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/pencil-near-sheets-smartphone-ruler-protractor_23-2148036989.jpg",
-              imageAlt: "Pencil near sheets, smartphone, ruler and protractor"
+              title: "Essentia Safari",
+              category: "Luxury",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/web-design-studio/wall/essentia-safari.mp4",
+              previewSrc: "https://storage.googleapis.com/webild/default/templates/web-design-studio/wall/essentia-safari.mp4",
+              imageAlt: "Essentia Safari luxury travel website template"
+            },
+            {
+              title: "Joe's Coffee",
+              category: "E-commerce",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/coffee-shop-16-10.webp",
+              previewSrc: "https://storage.googleapis.com/webild/default/templates/web-design-studio/wall/joes-coffee.mp4",
+              imageAlt: "Joe's Coffee e-commerce website template"
             }
           ]}
         />
