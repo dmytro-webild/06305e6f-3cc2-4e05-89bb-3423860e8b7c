@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useLenis } from "lenis/react";
-import { ChevronLeft, ChevronRight, Pause, Play, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import TemplateVideo from "@/components/hero/TemplateVideo";
 import Media from "@/components/kit/Media";
 import { isVideoSrc } from "@/components/kit/mediaSrc";
 
@@ -35,17 +36,14 @@ const TemplatePreviewModal = ({
   const reduce = useReducedMotion();
   const lenis = useLenis();
   const dialogRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
   const closeRef = useRef(onClose);
   const selectRef = useRef(onSelectIndex);
   const activeIndexRef = useRef(activeIndex);
   const itemsLengthRef = useRef(items.length);
   const lenisRef = useRef(lenis);
-  const [paused, setPaused] = useState(false);
 
   const open = activeIndex !== null && activeIndex >= 0 && activeIndex < items.length;
   const activeItem = open ? items[activeIndex] : null;
-  const hasVideo = Boolean(activeItem?.previewSrc);
 
   useEffect(() => {
     closeRef.current = onClose;
@@ -54,21 +52,6 @@ const TemplatePreviewModal = ({
     itemsLengthRef.current = items.length;
     lenisRef.current = lenis;
   });
-
-  useEffect(() => {
-    setPaused(false);
-  }, [activeIndex]);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video || !hasVideo) return;
-    if (paused) {
-      video.pause();
-    } else {
-      const p = video.play();
-      if (p && typeof p.catch === "function") p.catch(() => {});
-    }
-  }, [paused, hasVideo, activeIndex]);
 
   useEffect(() => {
     if (!open) return;
@@ -205,21 +188,6 @@ const TemplatePreviewModal = ({
                   </span>
                 )}
 
-                {hasVideo && (
-                  <button
-                    type="button"
-                    onClick={() => setPaused((v) => !v)}
-                    aria-label={paused ? "Play preview" : "Pause preview"}
-                    className="btn-secondary grid size-9 cursor-pointer place-items-center rounded-full p-0 text-foreground"
-                  >
-                    {paused ? (
-                      <Play className="size-3.5 translate-x-[0.5px]" strokeWidth={1.75} aria-hidden />
-                    ) : (
-                      <Pause className="size-3.5" strokeWidth={1.75} aria-hidden />
-                    )}
-                  </button>
-                )}
-
                 {items.length > 1 && (
                   <>
                     <button
@@ -264,16 +232,17 @@ const TemplatePreviewModal = ({
                   transition={{ duration: reduce ? 0 : 0.25, ease: [0.16, 1, 0.3, 1] }}
                   className="relative flex h-full w-full items-center justify-center p-2 sm:p-4"
                 >
-                  {activeItem.previewSrc ? (
-                    <video
-                      ref={videoRef}
+                  {activeItem.previewSrc && isVideoSrc(activeItem.previewSrc) ? (
+                    <TemplateVideo
                       src={activeItem.previewSrc}
                       poster={isVideoSrc(activeItem.imageSrc) ? undefined : activeItem.imageSrc}
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      aria-label={activeItem.imageAlt ?? `${activeItem.title ?? "Website"} live preview`}
+                      alt={activeItem.imageAlt ?? `${activeItem.title ?? "Website"} live preview`}
+                      className="h-full w-full rounded-[var(--radius-image)] bg-background object-contain shadow-[0_20px_60px_-20px_rgba(0,0,0,0.85)]"
+                    />
+                  ) : isVideoSrc(activeItem.imageSrc) ? (
+                    <TemplateVideo
+                      src={activeItem.imageSrc}
+                      alt={activeItem.imageAlt ?? `${activeItem.title ?? "Website"} live preview`}
                       className="h-full w-full rounded-[var(--radius-image)] bg-background object-contain shadow-[0_20px_60px_-20px_rgba(0,0,0,0.85)]"
                     />
                   ) : (
