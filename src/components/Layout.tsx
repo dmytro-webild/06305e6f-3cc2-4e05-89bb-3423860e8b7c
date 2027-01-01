@@ -3,11 +3,12 @@ import NavbarHairline from "@/components/navbars/NavbarHairline";
 import FooterQuietColumns from "@/components/sections/footer/FooterQuietColumns";
 import { EnquiryModalProvider } from "@/components/contact/EnquiryModalContext";
 import { useEnquiryModal } from "@/components/contact/enquiryModalState";
-import { buildWhatsAppHref } from "@/utils/enquiryConfig";
+import { buildEmailHref, buildWhatsAppHref } from "@/utils/enquiryConfig";
 import { Compass, Hexagon } from "lucide-react";
 
 function LayoutShell() {
   const enquiryModal = useEnquiryModal();
+  const emailHref = buildEmailHref();
   const whatsAppHref = buildWhatsAppHref();
 
   const handleOpenEnquiry = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -100,8 +101,7 @@ function LayoutShell() {
                 },
                 {
                   label: "Email us",
-                  href: "#contact",
-                  onClick: handleOpenEnquiry
+                  href: emailHref
                 },
                 {
                   label: "WhatsApp",
