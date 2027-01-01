@@ -242,9 +242,9 @@ const HeroBadgeCentered = ({
                       tabIndex={copyIdx === 1 ? -1 : undefined}
                       onClick={() => setPreviewIndex(idx)}
                       aria-label={
-                        image.title
-                          ? `Preview ${image.title}${image.category ? ` (${image.category})` : ""}`
-                          : `Preview ${image.imageAlt ?? `template ${idx + 1}`}`
+                        image.category
+                          ? `Preview ${image.category} template`
+                          : `Preview template ${idx + 1}`
                       }
                       className="kit-card-sheen group relative h-[9.5rem] w-[16rem] shrink-0 cursor-pointer overflow-hidden rounded-[var(--radius-image)] bg-card text-left shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--titanium-highlight)_12%,transparent)] transition-shadow duration-500 hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--accent)_48%,transparent)] focus-visible:outline-none focus-visible:shadow-[inset_0_0_0_1px_var(--accent)] sm:h-[11rem] sm:w-[19rem]"
                     >
@@ -270,25 +270,18 @@ const HeroBadgeCentered = ({
                         aria-hidden="true"
                         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/88 via-background/18 to-transparent opacity-75 transition-opacity duration-500 group-hover:opacity-95"
                       />
-                      {(image.title || image.category) && (
-                        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3">
-                          <div className="min-w-0">
-                            {image.category && (
-                              <p className="truncate text-[length:var(--text-label)] uppercase leading-tight tracking-[var(--label-tracking)] text-accent">
-                                {image.category}
-                              </p>
-                            )}
-                            {image.title && (
-                              <p className="mt-0.5 truncate text-[length:var(--text-small)] font-medium leading-tight text-foreground">
-                                {image.title}
-                              </p>
-                            )}
-                          </div>
-                          <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-card/80 text-foreground/90 backdrop-blur-md shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--titanium-highlight)_18%,transparent)] transition-all duration-300 group-hover:bg-accent group-hover:text-accent-foreground">
-                            <Maximize2 className="size-3.5" strokeWidth={1.75} aria-hidden />
-                          </span>
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 p-3">
+                        <div className="min-w-0">
+                          {image.category && (
+                            <p className="truncate text-[length:var(--text-label)] uppercase leading-tight tracking-[var(--label-tracking)] text-accent">
+                              {image.category}
+                            </p>
+                          )}
                         </div>
-                      )}
+                        <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-card/80 text-foreground/90 backdrop-blur-md shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--titanium-highlight)_18%,transparent)] transition-all duration-300 group-hover:bg-accent group-hover:text-accent-foreground">
+                          <Maximize2 className="size-3.5" strokeWidth={1.75} aria-hidden />
+                        </span>
+                      </div>
                       <div
                         aria-hidden="true"
                         className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--titanium-highlight)_12%,transparent)] transition-shadow duration-500 group-hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--accent)_42%,transparent)]"

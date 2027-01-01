@@ -147,7 +147,7 @@ const TemplatePreviewModal = ({
             ref={dialogRef}
             role="dialog"
             aria-modal="true"
-            aria-label={activeItem.title ? `${activeItem.title} live preview` : "Template preview"}
+            aria-label={activeItem.category ? `${activeItem.category} template preview` : "Template preview"}
             initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 8 }}
@@ -167,7 +167,7 @@ const TemplatePreviewModal = ({
                 </div>
 
                 {activeItem.category && (
-                  <span className="kit-chip hidden shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] sm:inline-flex">
+                  <span className="kit-chip inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)]">
                     <span
                       aria-hidden="true"
                       className="size-1.5 rounded-full bg-accent animate-signal-dot"
@@ -175,10 +175,6 @@ const TemplatePreviewModal = ({
                     {activeItem.category}
                   </span>
                 )}
-
-                <h3 className="truncate text-[length:var(--text-body)] font-medium leading-tight text-foreground">
-                  {activeItem.title ?? activeItem.imageAlt ?? "Template Preview"}
-                </h3>
               </div>
 
               <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
@@ -259,27 +255,22 @@ const TemplatePreviewModal = ({
             </div>
 
             {/* Bottom minimal bar */}
-            <div className="flex shrink-0 items-center justify-between gap-4 border-t border-border/70 bg-card/85 px-4 py-2.5 backdrop-blur-md sm:px-5">
-              <p className="min-w-0 truncate text-[length:var(--text-small)] text-muted-foreground">
-                {activeItem.category && (
-                  <span className="mr-2 text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-accent sm:hidden">
-                    {activeItem.category}
-                  </span>
-                )}
-                {activeItem.imageAlt ?? activeItem.title ?? "Website template preview"}
-              </p>
+            {items.length > 1 && (
+              <div className="flex shrink-0 items-center justify-between gap-4 border-t border-border/70 bg-card/85 px-4 py-3 backdrop-blur-md sm:justify-center sm:px-5">
+                <span className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground tabular-nums sm:hidden">
+                  {String(activeIndex + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
+                </span>
 
-              {items.length > 1 && (
                 <div className="flex shrink-0 items-center gap-1.5" role="tablist" aria-label="Choose template">
                   {items.map((item, idx) => {
                     const selected = idx === activeIndex;
                     return (
                       <button
-                        key={`preview-dot-${item.title ?? item.imageSrc}-${idx}`}
+                        key={`preview-dot-${item.imageSrc}-${idx}`}
                         type="button"
                         role="tab"
                         aria-selected={selected}
-                        aria-label={`View ${item.title ?? `template ${idx + 1}`}`}
+                        aria-label={`View template ${idx + 1}`}
                         onClick={() => onSelectIndex(idx)}
                         className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 ${
                           selected
@@ -290,8 +281,8 @@ const TemplatePreviewModal = ({
                     );
                   })}
                 </div>
-              )}
-            </div>
+              </div>
+            )}
           </motion.div>
         </motion.div>
       )}
