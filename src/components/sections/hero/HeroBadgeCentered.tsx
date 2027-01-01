@@ -221,7 +221,7 @@ const HeroBadgeCentered = ({
         {/* Subtle vertical scroll cue hairline */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-6 right-[var(--gutter)] z-10 hidden flex-col items-center gap-2 lg:flex"
+          className="pointer-events-none absolute bottom-24 right-[var(--gutter)] z-10 hidden flex-col items-center gap-2 lg:flex"
         >
           <div className="relative h-14 w-px overflow-hidden bg-foreground/15">
             <div className="absolute inset-0 bg-gradient-to-b from-accent via-foreground to-transparent animate-scroll-line" />

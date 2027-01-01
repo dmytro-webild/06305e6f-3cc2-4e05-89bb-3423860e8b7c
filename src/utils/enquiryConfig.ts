@@ -9,7 +9,7 @@ export const BUSINESS_EMAIL = "anyaxis.official@gmail.com";
 
 export const EMAIL_PREFILL_SUBJECT = "Website Project Enquiry";
 
-export const BUSINESS_WHATSAPP_NUMBER = "";
+export const BUSINESS_WHATSAPP_NUMBER = "91630168004";
 
 export const WHATSAPP_PREFILL_MESSAGE =
   "Hello AXIS AGENT, I would like to get more information about your website design and development services.";

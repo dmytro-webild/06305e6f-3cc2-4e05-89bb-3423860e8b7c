@@ -1,6 +1,7 @@
 import { Outlet } from "react-router-dom";
 import NavbarHairline from "@/components/navbars/NavbarHairline";
 import FooterQuietColumns from "@/components/sections/footer/FooterQuietColumns";
+import WhatsAppFloat from "@/components/contact/WhatsAppFloat";
 import { EnquiryModalProvider } from "@/components/contact/EnquiryModalContext";
 import { useEnquiryModal } from "@/components/contact/enquiryModalState";
 import { buildEmailHref, buildWhatsAppHref } from "@/utils/enquiryConfig";
@@ -128,6 +129,7 @@ function LayoutShell() {
           logoSrc="https://storage.googleapis.com/webild/generated/logos/06305e6f-3cc2-4e05-89bb-3423860e8b7c-1798749333153.svg"
         />
       </footer>
+      <WhatsAppFloat />
     </div>
   );
 }
