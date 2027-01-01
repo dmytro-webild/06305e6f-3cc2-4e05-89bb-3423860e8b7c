@@ -2,6 +2,10 @@
 
 import { useEffect, useRef } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
+
+const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 const ROBOT_IMG =
   "https://storage.googleapis.com/webild/users/user_3N3BvWvYghruKlEr51gZmdqpbyR/uploaded-1798787155522-ftrud5c2.png";
@@ -217,7 +221,7 @@ const AnimatedRobotStage = ({ className = "" }: AnimatedRobotStageProps) => {
     <div
       ref={stageRef}
       aria-hidden="true"
-      className={`pointer-events-none select-none relative overflow-hidden ${className}`}
+      className={cn("pointer-events-none select-none relative overflow-hidden", className)}
     >
       {/* Pure 2D Studio Ambient Halo pulsing behind the robot head */}
       <div
