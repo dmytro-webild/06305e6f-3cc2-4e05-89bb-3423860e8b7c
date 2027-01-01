@@ -70,6 +70,7 @@ export default function HomePage() {
               title: "Web Agency",
               category: "Portfolio",
               imageSrc: "https://storage.googleapis.com/webild/default/templates/web-design-studio-16-10.webp?v=2026110902",
+              previewSrc: "video://creative design portfolio website scrolling on dark screen",
               imageAlt: "Creative web agency portfolio website template"
             },
             {
