@@ -1,6 +1,7 @@
 import HeroBadgeCentered from "@/components/sections/hero/HeroBadgeCentered";
 import AboutCompareLists from "@/components/sections/about/AboutCompareLists";
 import FeaturesStackedGlass from "@/components/sections/features/FeaturesStackedGlass";
+import AxisAiHub from "@/components/sections/ai-hub/AxisAiHub";
 import PricingHairlineCards from "@/components/sections/pricing/PricingHairlineCards";
 import TestimonialLogoCarousel from "@/components/sections/testimonial/TestimonialLogoCarousel";
 import FaqCardGrid from "@/components/sections/faq/FaqCardGrid";
@@ -165,6 +166,116 @@ export default function HomePage() {
                 text: "View packages",
                 href: "#pricing"
               }
+            }
+          ]}
+        />
+      </div>
+
+      <div id="ai-hub" data-webild-section="AxisAiHub" data-webild-section-id="AxisAiHub-1" data-section="ai-hub">
+        <AxisAiHub
+          tag="AXIS AI Hub"
+          title="Searchable AI models,"
+          titleMuted="built for private API access."
+          description="Browse models by capability, compare monthly and yearly plans, and reach out through the contact section for API access or a custom build until external portal links are connected."
+          portalNote="Login, checkout, usage, billing, key generation, and renewal links currently route to the contact section until external client portal URLs are connected."
+          yearlyBadge="Save 20%"
+          getApiAccessLabel="Get API Access"
+          buildForMeLabel="Build It For Me"
+          buildForMeHref="#contact"
+          portalUrls={{
+            login: "#contact",
+            checkout: "#contact",
+            dashboard: "#contact",
+            usage: "#contact",
+            billing: "#contact",
+            apiKeys: "#contact",
+            renewal: "#contact"
+          }}
+          models={[
+            {
+              id: "axis-nova-pro",
+              name: "AXIS Nova Pro",
+              category: "Reasoning",
+              description: "Multi-step analysis, structured planning, and crisp long-context synthesis for complex business workflows.",
+              imageSrc: "https://img.b2bpic.net/free-photo/transparent-sphere-shimmers-illuminated-wooden-table-generated-by-ai_188544-30553.jpg",
+              imageAlt: "floating obsidian glass sphere golden light",
+              capabilities: ["Deep Reasoning", "128K Context", "Structured JSON", "Tool Calling"],
+              monthlyPrice: "$49",
+              yearlyPrice: "$39",
+              yearlyTotal: "$468 / yr",
+              usageLimit: "2M tokens / mo",
+              usagePercent: 72,
+              featured: true
+            },
+            {
+              id: "axis-vision-ultra",
+              name: "AXIS Vision Ultra",
+              category: "Multimodal",
+              description: "Reads charts, layouts, product photos, and scanned documents with fast structured extraction.",
+              imageSrc: "https://img.b2bpic.net/free-photo/colorful-light-prisms-reflection_23-2148898147.jpg",
+              imageAlt: "abstract dark prism light refraction gold",
+              capabilities: ["Image Analysis", "Document OCR", "Layout Review", "Chart Reading"],
+              monthlyPrice: "$69",
+              yearlyPrice: "$55",
+              yearlyTotal: "$660 / yr",
+              usageLimit: "1.5M tokens / mo",
+              usagePercent: 60
+            },
+            {
+              id: "axis-code-engine",
+              name: "AXIS Code Engine",
+              category: "Coding",
+              description: "Purpose-tuned model for full-stack generation, debugging, refactors, and automated code review pipelines.",
+              imageSrc: "https://img.b2bpic.net/free-photo/view-computer-monitor-display_23-2150757438.jpg",
+              imageAlt: "sleek dark monitor glowing amber light",
+              capabilities: ["Code Generation", "PR Review", "Test Suites", "Refactoring"],
+              monthlyPrice: "$59",
+              yearlyPrice: "$47",
+              yearlyTotal: "$564 / yr",
+              usageLimit: "3M tokens / mo",
+              usagePercent: 80
+            },
+            {
+              id: "axis-voice-studio",
+              name: "AXIS Voice Studio",
+              category: "Voice & Audio",
+              description: "Low-latency speech synthesis, call transcription, and multilingual voice routing for customer support.",
+              imageSrc: "https://img.b2bpic.net/free-photo/abstract-golden-textured-material_23-2148943375.jpg",
+              imageAlt: "brushed black gold acoustic wave sculpture",
+              capabilities: ["Low-Latency Voice", "Transcription", "Speaker Tags", "Multilingual"],
+              monthlyPrice: "$79",
+              yearlyPrice: "$63",
+              yearlyTotal: "$756 / yr",
+              usageLimit: "400 audio hrs / mo",
+              usagePercent: 52
+            },
+            {
+              id: "axis-render-flux",
+              name: "AXIS Render Flux",
+              category: "Image & Video",
+              description: "Generate campaign imagery, product mockups, and clean brand-matched visual concepts on demand.",
+              imageSrc: "https://img.b2bpic.net/free-photo/dark-brown-fabric-motion-texture-background_53876-97238.jpg",
+              imageAlt: "cinematic dark bronze liquid metal wave",
+              capabilities: ["High-Res Imagery", "Style Control", "Batch Renders", "Upscaling"],
+              monthlyPrice: "$89",
+              yearlyPrice: "$71",
+              yearlyTotal: "$852 / yr",
+              usageLimit: "1,200 renders / mo",
+              usagePercent: 66
+            },
+            {
+              id: "axis-agent-flow",
+              name: "AXIS Agent Flow",
+              category: "Reasoning",
+              description: "Fast orchestration model built to route inquiries, call external apps, and automate recurring handoffs.",
+              imageSrc: "https://img.b2bpic.net/free-photo/golden-candle-illuminates-dark-night-symbolizes-spirituality-generated-by-ai_188544-26756.jpg",
+              imageAlt: "futuristic dark glass corridor champagne light",
+              capabilities: ["Fast Routing", "Function Calls", "Low Latency", "Webhooks"],
+              monthlyPrice: "$39",
+              yearlyPrice: "$31",
+              yearlyTotal: "$372 / yr",
+              usageLimit: "5M tokens / mo",
+              usagePercent: 86
             }
           ]}
         />

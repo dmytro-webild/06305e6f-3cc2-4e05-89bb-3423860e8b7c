@@ -20,6 +20,10 @@ export default function Layout() {
               href: "#services"
             },
             {
+              name: "AI Hub",
+              href: "#ai-hub"
+            },
+            {
               name: "Pricing",
               href: "#pricing"
             },
@@ -54,6 +58,10 @@ export default function Layout() {
                 {
                   label: "Services",
                   href: "#services"
+                },
+                {
+                  label: "AI Hub",
+                  href: "#ai-hub"
                 },
                 {
                   label: "Pricing",
