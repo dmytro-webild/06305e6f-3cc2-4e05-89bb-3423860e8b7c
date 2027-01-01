@@ -1,13 +1,15 @@
 import { Outlet } from "react-router-dom";
-import NavbarMenuPill from "@/components/navbars/NavbarMenuPill";
-import FooterWordmarkLanding from "@/components/sections/footer/FooterWordmarkLanding";
+import NavbarHairline from "@/components/navbars/NavbarHairline";
+import FooterQuietColumns from "@/components/sections/footer/FooterQuietColumns";
+import { Compass, Hexagon } from "lucide-react";
 
 export default function Layout() {
   return (
-    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="default" data-card="filled" data-pattern="none">
+    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="default" data-card="glass" data-pattern="none">
       <header data-webild-section="Header">
-        <NavbarMenuPill
+        <NavbarHairline
           brand="AXIS AGENT"
+          logoIcon={Hexagon}
           navItems={[
             {
               name: "About",
@@ -24,46 +26,82 @@ export default function Layout() {
             {
               name: "FAQ",
               href: "#faq"
-            },
-            {
-              name: "Contact",
-              href: "#contact"
             }
           ]}
-          contact={{
-            text: "Email us",
+          primaryButton={{
+            text: "Start a project",
             href: "#contact"
           }}
-          logoSrc="https://storage.googleapis.com/webild/generated/logos/06305e6f-3cc2-4e05-89bb-3423860e8b7c-1798783383550.svg"
+          logoSrc="https://storage.googleapis.com/webild/generated/logos/06305e6f-3cc2-4e05-89bb-3423860e8b7c-1798749333153.svg"
         />
       </header>
-      <main className="flex-grow" data-button="default" data-card="filled" data-pattern="none">
+      <main className="flex-grow" data-button="default" data-card="glass" data-pattern="none">
         <Outlet />
       </main>
-      <footer data-webild-section="Footer" id="footer" data-section="footer" className="relative z-[45]">
-        <FooterWordmarkLanding
+      <footer data-webild-section="Footer" id="footer" data-section="footer">
+        <FooterQuietColumns
           brand="AXIS AGENT"
-          links={[
+          brandIcon={Compass}
+          description="Custom website design and development for growing businesses, with clear packages and direct project communication."
+          columns={[
             {
-              text: "Services",
-              href: "#services"
+              title: "Studio",
+              items: [
+                {
+                  label: "About",
+                  href: "#about"
+                },
+                {
+                  label: "Services",
+                  href: "#services"
+                },
+                {
+                  label: "Pricing",
+                  href: "#pricing"
+                },
+                {
+                  label: "FAQ",
+                  href: "#faq"
+                }
+              ]
             },
             {
-              text: "Pricing",
-              href: "#pricing"
+              title: "Contact",
+              items: [
+                {
+                  label: "Client reviews",
+                  href: "#testimonial"
+                },
+                {
+                  label: "Start a project",
+                  href: "#contact"
+                },
+                {
+                  label: "Email us",
+                  href: "#contact"
+                },
+                {
+                  label: "WhatsApp",
+                  href: "#contact"
+                }
+              ]
             },
             {
-              text: "Privacy",
-              href: "#"
-            },
-            {
-              text: "Terms",
-              href: "#"
+              title: "Legal",
+              items: [
+                {
+                  label: "Privacy policy",
+                  href: "#"
+                },
+                {
+                  label: "Terms of service",
+                  href: "#"
+                }
+              ]
             }
           ]}
-          tagline="Bespoke web craft. Built to endure."
-          copyright="© 2027 AXIS AGENT. All rights reserved."
-          logoSrc="https://storage.googleapis.com/webild/generated/logos/06305e6f-3cc2-4e05-89bb-3423860e8b7c-1798783383550.svg"
+          copyright="© 2026 AXIS AGENT"
+          logoSrc="https://storage.googleapis.com/webild/generated/logos/06305e6f-3cc2-4e05-89bb-3423860e8b7c-1798749333153.svg"
         />
       </footer>
     </div>
