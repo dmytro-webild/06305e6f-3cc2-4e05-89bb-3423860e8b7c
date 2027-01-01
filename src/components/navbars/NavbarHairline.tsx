@@ -1,7 +1,7 @@
 "use client";
 
 import SiteLogo from "@/components/SiteLogo";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { introSignal } from "@/components/kit/introSignal";
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
 import { Sparkle, type LucideIcon } from "lucide-react";
@@ -12,7 +12,7 @@ import useMenuDialog from "@/components/kit/useMenuDialog";
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 type NavItem = { name: string; href: string };
-type Button = { text: string; href: string };
+type Button = { text: string; href: string; onClick?: (e: MouseEvent<HTMLAnchorElement>) => void };
 
 type NavbarHairlineProps = {
   brand?: string;
@@ -111,7 +111,11 @@ const NavbarHairline = ({
               </a>
             )}
             {primaryButton && (
-              <a href={primaryButton.href} className="btn-secondary hidden h-10 items-center rounded-[var(--radius-button)] px-4 text-[length:var(--text-small)] lg:inline-flex">
+              <a
+                href={primaryButton.href}
+                onClick={primaryButton.onClick}
+                className="btn-secondary hidden h-10 items-center rounded-[var(--radius-button)] px-4 text-[length:var(--text-small)] lg:inline-flex"
+              >
                 {primaryButton.text}
               </a>
             )}
@@ -167,7 +171,14 @@ const NavbarHairline = ({
               ))}
               <div className="mt-3 flex flex-col gap-2">
                 {primaryButton && (
-                  <a href={primaryButton.href} onClick={() => setOpen(false)} className="btn-primary inline-flex h-11 w-full items-center rounded-[var(--radius-button)] px-4 text-[length:var(--text-small)]">
+                  <a
+                    href={primaryButton.href}
+                    onClick={(e) => {
+                      setOpen(false);
+                      primaryButton.onClick?.(e);
+                    }}
+                    className="btn-primary inline-flex h-11 w-full items-center rounded-[var(--radius-button)] px-4 text-[length:var(--text-small)]"
+                  >
                     {primaryButton.text}
                   </a>
                 )}

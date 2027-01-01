@@ -1,11 +1,18 @@
 import SiteLogo from "@/components/SiteLogo";
+import type { MouseEvent } from "react";
 import { Workflow, type LucideIcon } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Column = { title: string; items: { label: string; href: string }[] };
+type ColumnItem = {
+  label: string;
+  href: string;
+  external?: boolean;
+  onClick?: (e: MouseEvent<HTMLAnchorElement>) => void;
+};
+type Column = { title: string; items: ColumnItem[] };
 
 type FooterQuietColumnsProps = {
   brand?: string;
@@ -56,7 +63,14 @@ const FooterQuietColumns = ({
               <ul className="flex flex-col gap-3">
                 {column.items.map((item) => (
                   <li key={item.label}>
-                    <a href={item.href} className="btn-link pb-0.5 text-[length:var(--text-body)] text-muted-foreground transition-colors duration-[var(--dur-fast)] hover:text-foreground">
+                    <a
+                      href={item.href}
+                      onClick={item.onClick}
+                      {...(item.external
+                        ? { target: "_blank", rel: "noopener noreferrer" }
+                        : {})}
+                      className="btn-link pb-0.5 text-[length:var(--text-body)] text-muted-foreground transition-colors duration-[var(--dur-fast)] hover:text-foreground"
+                    >
                       {item.label}
                     </a>
                   </li>
