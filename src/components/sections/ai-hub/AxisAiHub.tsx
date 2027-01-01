@@ -99,8 +99,8 @@ const DEFAULT_MODELS: AiModelItem[] = [
     description:
       "Multi-step analysis, structured planning, and crisp long-context synthesis for complex business workflows.",
     imageSrc:
-      "photo://dark minimalist futuristic obsidian glass sphere floating with warm golden light",
-    imageAlt: "Dark obsidian glass sphere illuminated by warm champagne light",
+      "https://img.b2bpic.net/free-photo/ai-powered-device-concept_23-2151924149.jpg",
+    imageAlt: "floating obsidian glass sphere golden light",
     capabilities: ["Deep Reasoning", "128K Context", "Structured JSON", "Tool Calling"],
     monthlyPrice: "$49",
     yearlyPrice: "$39",
@@ -116,8 +116,8 @@ const DEFAULT_MODELS: AiModelItem[] = [
     description:
       "Reads charts, layouts, product photos, and scanned documents with fast structured extraction.",
     imageSrc:
-      "photo://abstract dark prism light refraction gold and obsidian studio photography",
-    imageAlt: "Dark glass prism refracting warm golden light rays in a black studio",
+      "https://img.b2bpic.net/free-photo/abstract-colorful-lights_23-2147960105.jpg",
+    imageAlt: "abstract dark prism light refraction gold",
     capabilities: ["Image Analysis", "Document OCR", "Layout Review", "Chart Reading"],
     monthlyPrice: "$69",
     yearlyPrice: "$55",
@@ -132,8 +132,8 @@ const DEFAULT_MODELS: AiModelItem[] = [
     description:
       "Purpose-tuned model for full-stack generation, debugging, refactors, and automated code review pipelines.",
     imageSrc:
-      "photo://sleek dark minimalist workstation monitor glowing warm amber light abstract",
-    imageAlt: "Minimalist dark workstation glowing with subtle warm amber accents",
+      "https://img.b2bpic.net/free-photo/view-computer-monitor-display_23-2150757403.jpg",
+    imageAlt: "sleek dark monitor glowing amber light",
     capabilities: ["Code Generation", "PR Review", "Test Suites", "Refactoring"],
     monthlyPrice: "$59",
     yearlyPrice: "$47",
@@ -148,8 +148,8 @@ const DEFAULT_MODELS: AiModelItem[] = [
     description:
       "Low-latency speech synthesis, call transcription, and multilingual voice routing for customer support.",
     imageSrc:
-      "photo://luxury brushed black and gold acoustic sound wave sculpture dark background",
-    imageAlt: "Brushed black and champagne metallic acoustic wave sculpture",
+      "https://img.b2bpic.net/free-photo/ferromagnetic-liquid-metal-with-copy-space-orange-shades_23-2148253608.jpg",
+    imageAlt: "brushed black gold acoustic wave sculpture",
     capabilities: ["Low-Latency Voice", "Transcription", "Speaker Tags", "Multilingual"],
     monthlyPrice: "$79",
     yearlyPrice: "$63",
@@ -164,8 +164,8 @@ const DEFAULT_MODELS: AiModelItem[] = [
     description:
       "Generate campaign imagery, product mockups, and clean brand-matched visual concepts on demand.",
     imageSrc:
-      "photo://cinematic dark bronze liquid metal sculptural wave studio lighting",
-    imageAlt: "Dark bronze liquid metal wave under studio lighting",
+      "https://img.b2bpic.net/free-photo/high-angle-bright-bent-paper-sheets_23-2148428679.jpg",
+    imageAlt: "cinematic dark bronze liquid metal wave",
     capabilities: ["High-Res Imagery", "Style Control", "Batch Renders", "Upscaling"],
     monthlyPrice: "$89",
     yearlyPrice: "$71",
@@ -180,8 +180,8 @@ const DEFAULT_MODELS: AiModelItem[] = [
     description:
       "Fast orchestration model built to route inquiries, call external apps, and automate recurring handoffs.",
     imageSrc:
-      "photo://futuristic dark architectural glass corridor warm champagne light reflections",
-    imageAlt: "Dark architectural glass corridor with warm champagne reflections",
+      "https://img.b2bpic.net/free-photo/futuristic-design-illuminates-modern-apartment-empty-corridor-generated-by-ai_188544-21267.jpg",
+    imageAlt: "futuristic dark glass corridor champagne light",
     capabilities: ["Fast Routing", "Function Calls", "Low Latency", "Webhooks"],
     monthlyPrice: "$39",
     yearlyPrice: "$31",
