@@ -43,20 +43,32 @@ const RingCount = ({ brand, fillEnd }: { brand: string; fillEnd: number }) => {
   }, [fillEnd]);
 
   return (
-    <div ref={mark} className="relative flex size-[6.75rem] items-center justify-center opacity-0">
+    <div ref={mark} className="relative flex size-[7.25rem] flex-col items-center justify-center opacity-0">
       <p className="sr-only">{brand}</p>
       <svg viewBox="0 0 100 100" fill="none" className="absolute inset-0 size-full -rotate-90">
-        <circle cx="50" cy="50" r="47" stroke="currentColor" strokeWidth="0.75" className="text-foreground/10" />
-        <circle ref={arc} cx="50" cy="50" r="47" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeDasharray={RING} strokeDashoffset={RING} className="text-primary" />
+        <circle cx="50" cy="50" r="47" stroke="currentColor" strokeWidth="0.65" className="text-foreground/12" />
+        <circle
+          ref={arc}
+          cx="50"
+          cy="50"
+          r="47"
+          stroke="currentColor"
+          strokeWidth="1.25"
+          strokeLinecap="round"
+          strokeDasharray={RING}
+          strokeDashoffset={RING}
+          className="text-accent"
+        />
       </svg>
       <p ref={number} className="text-[length:var(--text-h3)] font-normal leading-none tracking-[-0.02em] tabular-nums text-foreground">
         0
       </p>
+      <div aria-hidden="true" className="mt-2 h-px w-8 bg-gradient-to-r from-transparent via-accent/70 to-transparent" />
     </div>
   );
 };
 
-export default function LoaderStrandRing({ brand = "Switchyard", introDelay = 1.4, onComplete }: LoaderStrandRingProps) {
+export default function LoaderStrandRing({ brand = "AXIS AGENT", introDelay = 1.25, onComplete }: LoaderStrandRingProps) {
   const reduce = useReducedMotion();
   const [playing] = useState(() => {
     if (typeof window === "undefined" || introSignal.isRevealed()) return false;
@@ -64,7 +76,7 @@ export default function LoaderStrandRing({ brand = "Switchyard", introDelay = 1.
     return true;
   });
   const finish = useRef(onComplete);
-  const liftAt = Math.max(0.6, introDelay - 0.45);
+  const liftAt = Math.max(0.55, introDelay - 0.42);
   const fillEnd = liftAt - 0.1;
 
   useEffect(() => {
@@ -83,9 +95,13 @@ export default function LoaderStrandRing({ brand = "Switchyard", introDelay = 1.
     <LoaderStackLayers
       onComplete={() => finish.current?.()}
       liftAt={liftAt}
-      doneAt={liftAt + 0.95}
-      coverClassName="bg-[color-mix(in_oklab,var(--primary)_8%,var(--background))]"
-      curtainClassNames={["text-[color-mix(in_oklab,var(--primary)_45%,var(--background))]", "text-primary", "text-[color-mix(in_oklab,var(--primary)_8%,var(--background))]"]}
+      doneAt={liftAt + 0.92}
+      coverClassName="bg-background"
+      curtainClassNames={[
+        "text-[#1d1814]",
+        "text-[#8d7963]",
+        "text-background",
+      ]}
       intro={<RingCount brand={brand} fillEnd={fillEnd} />}
     />
   );

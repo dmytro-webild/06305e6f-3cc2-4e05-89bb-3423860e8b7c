@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
@@ -37,7 +39,7 @@ const FaqCardGrid = ({
   ariaLabel,
   className,
 }: FaqCardGridProps) => {
-  const [open, setOpen] = useState<number | null>(null);
+  const [open, setOpen] = useState<number | null>(0);
   const reduce = useReducedMotion();
   const { ease, base } = useKitMotion();
   const half = Math.ceil(items.length / 2);
@@ -48,14 +50,19 @@ const FaqCardGrid = ({
       <div className="mx-auto w-[var(--container)]">
         <div className="flex flex-col items-start">
           {tag && (
-            <div className="flex items-center gap-2">
-              <div className="h-1.5 w-3 rounded-full bg-accent" />
-              <p className="text-[length:var(--text-label)] tracking-[var(--label-tracking)] uppercase text-accent">{tag}</p>
+            <div className="studio-tag">
+              <div aria-hidden="true" className="studio-tag-line" />
+              <p className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-accent">{tag}</p>
             </div>
           )}
-          <TwoToneSweepTitle title={title} muted={titleMuted} className="mt-4 text-[length:var(--text-h1)] leading-[1.08] tracking-[var(--heading-tracking)] font-medium" />
+          <TwoToneSweepTitle
+            title={title}
+            muted={titleMuted}
+            className="mt-4 text-[length:var(--text-h1)] font-normal leading-[1.06] tracking-[var(--heading-tracking)]"
+          />
           {description && <p className="mt-4 max-w-[34rem] text-balance text-[length:var(--text-body-lg)] text-muted-foreground">{description}</p>}
         </div>
+
         <div className="mt-[clamp(2.5rem,4vw,4rem)] grid items-start gap-4 lg:grid-cols-2">
           {columns.map((column, c) => (
             <ul key={c} className="flex flex-col gap-4">
@@ -63,8 +70,16 @@ const FaqCardGrid = ({
                 const isOpen = open === i;
                 return (
                   <li key={`${item.title}-${i}`}>
-                    <AppearOnScroll variant="fade" delay={i * 0.08}>
-                      <div className="kit-card">
+                    <AppearOnScroll variant="fade" delay={i * 0.05}>
+                      <div
+                        className={cn(
+                          "kit-card overflow-hidden transition-shadow duration-500",
+                          isOpen && "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--accent)_38%,transparent),inset_0_1px_0_0_color-mix(in_srgb,var(--titanium-highlight)_20%,transparent)]",
+                        )}
+                      >
+                        {isOpen && (
+                          <div aria-hidden="true" className="studio-hairline absolute inset-x-0 top-0 h-px opacity-80" />
+                        )}
                         <button
                           type="button"
                           aria-expanded={isOpen}
@@ -75,7 +90,7 @@ const FaqCardGrid = ({
                           <motion.div
                             animate={{ rotate: isOpen ? 45 : 0 }}
                             transition={{ duration: reduce ? 0 : 0.4, ease }}
-                            className="shrink-0 text-foreground"
+                            className={cn("shrink-0 transition-colors duration-300", isOpen ? "text-accent" : "text-foreground/75")}
                           >
                             <Plus className="size-5" strokeWidth={1.5} aria-hidden />
                           </motion.div>
@@ -86,7 +101,7 @@ const FaqCardGrid = ({
                               initial={{ height: 0, opacity: 0 }}
                               animate={{ height: "auto", opacity: 1 }}
                               exit={{ height: 0, opacity: 0 }}
-                              transition={{ duration: reduce ? 0 : base, ease }}
+                              transition={{ duration: reduce ? 0 : base * 0.72, ease }}
                               className="overflow-hidden"
                             >
                               <p className="px-6 pb-6 text-[length:var(--text-body)] leading-relaxed text-muted-foreground">{item.description}</p>

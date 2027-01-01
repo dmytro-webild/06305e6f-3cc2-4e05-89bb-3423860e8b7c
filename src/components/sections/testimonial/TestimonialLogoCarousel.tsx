@@ -1,3 +1,5 @@
+"use client";
+
 import { useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import type { EmblaCarouselType } from "embla-carousel";
@@ -44,10 +46,14 @@ const TestimonialLogoCarousel = ({
   const [emblaRef, emblaApi] = useEmblaCarousel({ align: "start", containScroll: "trimSnaps", duration: 24 });
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(false);
+  const [selected, setSelected] = useState(0);
+  const [snaps, setSnaps] = useState<number[]>([]);
 
   const onSelect = useCallback((api: EmblaCarouselType) => {
     setCanPrev(api.canScrollPrev());
     setCanNext(api.canScrollNext());
+    setSelected(api.selectedScrollSnap());
+    setSnaps(api.scrollSnapList());
   }, []);
 
   useEffect(() => {
@@ -65,37 +71,43 @@ const TestimonialLogoCarousel = ({
         <div className="flex flex-col items-start gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="flex flex-col items-start">
             {tag && (
-              <div className="flex items-center gap-2">
-                <div className="h-1.5 w-3 rounded-full bg-accent" />
-                <p className="text-[length:var(--text-label)] tracking-[var(--label-tracking)] uppercase text-accent">{tag}</p>
+              <div className="studio-tag">
+                <div aria-hidden="true" className="studio-tag-line" />
+                <p className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-accent">{tag}</p>
               </div>
             )}
-            <TwoToneSweepTitle title={title} muted={titleMuted} className="mt-4 text-[length:var(--text-h1)] leading-[1.08] tracking-[var(--heading-tracking)] font-medium" />
+            <TwoToneSweepTitle
+              title={title}
+              muted={titleMuted}
+              className="mt-4 text-[length:var(--text-h1)] font-normal leading-[1.06] tracking-[var(--heading-tracking)]"
+            />
             {description && <p className="mt-4 max-w-[34rem] text-balance text-[length:var(--text-body-lg)] text-muted-foreground">{description}</p>}
           </div>
           {secondaryButton && (
-            <a href={secondaryButton.href} className="btn-secondary inline-flex h-11 shrink-0 items-center whitespace-nowrap rounded-[var(--radius-button)] px-4 text-[length:var(--text-small)]">
+            <a href={secondaryButton.href} className="btn-secondary inline-flex h-11 shrink-0 items-center whitespace-nowrap rounded-[var(--radius-button)] px-5 text-[length:var(--text-small)]">
               {secondaryButton.text}
             </a>
           )}
         </div>
+
         <div ref={emblaRef} className="mt-[clamp(2.5rem,4vw,4rem)] overflow-hidden">
           <div className="-ml-4 flex touch-pan-y">
             {testimonials.map((item, i) => {
               const Icon = item.icon;
               return (
                 <div key={`${item.name}-${i}`} className="min-w-0 shrink-0 grow-0 basis-[88%] pl-4 lg:basis-1/2 xl:basis-1/3">
-                  <AppearOnScroll variant="fade" delay={i * 0.08} className="h-full">
-                    <div className="kit-card flex h-full min-h-[19rem] flex-col gap-6 p-6">
+                  <AppearOnScroll variant="slide-up" delay={Math.min(i * 0.06, 0.24)} className="h-full">
+                    <div className="kit-card kit-card-sheen flex h-full min-h-[19.5rem] flex-col gap-6 p-7 transition-colors duration-500">
+                      <div aria-hidden="true" className="studio-hairline absolute inset-x-0 top-0 h-px opacity-35" />
                       {item.company && (
-                        <div className="flex items-center gap-2 text-muted-foreground">
-                          {Icon && <Icon className="size-5 shrink-0" strokeWidth={1.75} aria-hidden />}
-                          <p className="text-[length:var(--text-body)] font-medium">{item.company}</p>
+                        <div className="flex items-center gap-2.5 text-accent/90">
+                          {Icon && <Icon className="size-4.5 shrink-0" strokeWidth={1.65} aria-hidden />}
+                          <p className="text-[length:var(--text-small)] font-medium uppercase tracking-[0.08em] text-foreground/80">{item.company}</p>
                         </div>
                       )}
-                      <p className="text-[length:var(--text-body-lg)] leading-[1.45] text-foreground">&ldquo;{item.quote}&rdquo;</p>
-                      <div className="mt-auto flex flex-col gap-1 pt-4">
-                        <p className="text-[length:var(--text-small)] text-foreground">{item.name}</p>
+                      <p className="text-[length:var(--text-body-lg)] leading-[1.52] text-foreground/95">&ldquo;{item.quote}&rdquo;</p>
+                      <div className="mt-auto flex flex-col gap-0.5 border-t border-border/60 pt-4">
+                        <p className="text-[length:var(--text-small)] font-medium text-foreground">{item.name}</p>
                         <p className="text-[length:var(--text-small)] text-muted-foreground">{item.role}</p>
                       </div>
                     </div>
@@ -105,23 +117,37 @@ const TestimonialLogoCarousel = ({
             })}
           </div>
         </div>
+
         {(canPrev || canNext) && (
-          <div className="mt-6 flex justify-end gap-2">
-            {[
-              { label: labels?.previous ?? "Previous", Icon: ChevronLeft, onClick: () => emblaApi?.scrollPrev(), enabled: canPrev },
-              { label: labels?.next ?? "Next", Icon: ChevronRight, onClick: () => emblaApi?.scrollNext(), enabled: canNext },
-            ].map(({ label, Icon, onClick, enabled }) => (
-              <button
-                key={label}
-                type="button"
-                aria-label={label}
-                onClick={onClick}
-                disabled={!enabled}
-                className="kit-card grid size-10 cursor-pointer place-items-center rounded-full text-foreground transition-opacity duration-300 disabled:cursor-default disabled:opacity-40"
-              >
-                <Icon className="size-4" strokeWidth={1.75} aria-hidden />
-              </button>
-            ))}
+          <div className="mt-7 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-2" aria-hidden="true">
+              {snaps.map((snap, idx) => (
+                <span
+                  key={`snap-${snap}-${idx}`}
+                  className={cn(
+                    "h-px rounded-full transition-all duration-500",
+                    selected === idx ? "w-10 bg-accent" : "w-3 bg-foreground/20",
+                  )}
+                />
+              ))}
+            </div>
+            <div className="flex gap-2">
+              {[
+                { label: labels?.previous ?? "Previous", Icon: ChevronLeft, onClick: () => emblaApi?.scrollPrev(), enabled: canPrev },
+                { label: labels?.next ?? "Next", Icon: ChevronRight, onClick: () => emblaApi?.scrollNext(), enabled: canNext },
+              ].map(({ label, Icon, onClick, enabled }) => (
+                <button
+                  key={label}
+                  type="button"
+                  aria-label={label}
+                  onClick={onClick}
+                  disabled={!enabled}
+                  className="btn-secondary grid size-10 cursor-pointer place-items-center rounded-full p-0 text-foreground disabled:cursor-default disabled:opacity-35"
+                >
+                  <Icon className="size-4" strokeWidth={1.75} aria-hidden />
+                </button>
+              ))}
+            </div>
           </div>
         )}
       </div>

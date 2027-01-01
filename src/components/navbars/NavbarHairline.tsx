@@ -63,16 +63,22 @@ const NavbarHairline = ({
         ref={navRef}
         aria-label="Main"
         className={cn(
-          "fixed inset-x-0 top-0 z-50 h-16 border-b border-transparent transition-[opacity,background-color,border-color] duration-700 data-[scrolled=true]:border-foreground/[0.08] data-[scrolled=true]:bg-background/55 data-[scrolled=true]:backdrop-blur-[16px]",
+          "group/nav fixed inset-x-0 top-0 z-50 h-16 border-b border-transparent transition-[opacity,background-color,border-color,backdrop-filter] duration-700 data-[scrolled=true]:border-border/80 data-[scrolled=true]:bg-background/72 data-[scrolled=true]:backdrop-blur-xl",
           !shown && "opacity-0",
-          open && "border-foreground/[0.08] bg-background/55 backdrop-blur-[16px]",
+          open && "border-border/80 bg-background/82 backdrop-blur-xl",
           className,
         )}
       >
+        {/* Subtle warm hairline that appears on scroll */}
+        <div
+          aria-hidden="true"
+          className="studio-hairline pointer-events-none absolute inset-x-0 bottom-0 h-px opacity-0 transition-opacity duration-700 group-data-[scrolled=true]/nav:opacity-45"
+        />
+
         <div className="mx-auto flex h-full w-[var(--container)] items-center justify-between gap-4">
-          <a href="#" className="flex min-w-0 shrink-0 items-center gap-2 min-[94.5rem]:flex-1">
+          <a href="#" className="flex min-w-0 shrink-0 items-center gap-2.5 lg:flex-1">
             {logoSrc ? (
-              <SiteLogo phoneMark src={logoSrc} alt={brand} loading="lazy" decoding="async" className="h-7 w-auto max-w-[min(16rem,50vw)] object-contain" />
+              <SiteLogo phoneMark src={logoSrc} alt={brand} loading="lazy" decoding="async" className="h-6 w-auto max-w-[min(15rem,48vw)] object-contain text-foreground" />
             ) : (
               <>
                 <div className="flex size-6 shrink-0 items-center justify-center rounded-[0.375rem] bg-foreground text-background">
@@ -84,10 +90,13 @@ const NavbarHairline = ({
           </a>
 
           {navItems.length > 0 && (
-            <ul className="hidden items-center gap-6 min-[94.5rem]:flex">
+            <ul className="hidden items-center gap-7 rounded-full border border-transparent px-4 py-1.5 transition-[background-color,border-color] duration-500 group-data-[scrolled=true]/nav:border-border/60 group-data-[scrolled=true]/nav:bg-card/55 lg:flex">
               {navItems.map((item, i) => (
                 <li key={`${i}-${item.href}`}>
-                  <a href={item.href} className="whitespace-nowrap text-[length:var(--text-small)] leading-none text-foreground/85 transition-colors duration-300 hover:text-foreground">
+                  <a
+                    href={item.href}
+                    className="btn-link whitespace-nowrap pb-0.5 text-[length:var(--text-small)] leading-none text-foreground/78 transition-colors duration-300 hover:text-foreground"
+                  >
                     {item.name}
                   </a>
                 </li>
@@ -95,14 +104,14 @@ const NavbarHairline = ({
             </ul>
           )}
 
-          <div className="flex shrink-0 items-center justify-end gap-4 min-[94.5rem]:flex-1">
+          <div className="flex shrink-0 items-center justify-end gap-3 lg:flex-1">
             {textLink && (
-              <a href={textLink.href} className="hidden whitespace-nowrap text-[length:var(--text-small)] leading-none text-foreground/85 transition-colors duration-300 hover:text-foreground min-[94.5rem]:block">
+              <a href={textLink.href} className="hidden whitespace-nowrap text-[length:var(--text-small)] leading-none text-foreground/80 transition-colors duration-300 hover:text-foreground lg:block">
                 {textLink.text}
               </a>
             )}
             {primaryButton && (
-              <a href={primaryButton.href} className="btn-secondary hidden h-11 items-center rounded-[var(--radius-button)] px-4 text-[length:var(--text-small)] lg:inline-flex">
+              <a href={primaryButton.href} className="btn-secondary hidden h-10 items-center rounded-[var(--radius-button)] px-4 text-[length:var(--text-small)] lg:inline-flex">
                 {primaryButton.text}
               </a>
             )}
@@ -111,10 +120,10 @@ const NavbarHairline = ({
               aria-expanded={open}
               aria-label={open ? closeText : menuText}
               onClick={() => setOpen((value) => !value)}
-              className="btn-secondary relative flex size-11 items-center justify-center rounded-[var(--radius-button)] min-[94.5rem]:hidden"
+              className="btn-secondary relative flex size-10 items-center justify-center rounded-[var(--radius-button)] lg:hidden"
             >
-              <div aria-hidden="true" className={cn("absolute h-px w-4 bg-current transition-transform duration-300", open ? "rotate-45" : "-translate-y-[0.1875rem]")} />
-              <div aria-hidden="true" className={cn("absolute h-px w-4 bg-current transition-transform duration-300", open ? "-rotate-45" : "translate-y-[0.1875rem]")} />
+              <div aria-hidden="true" className={cn("absolute h-px w-4 bg-current transition-transform duration-300", open ? "rotate-45" : "-translate-y-[0.2rem]")} />
+              <div aria-hidden="true" className={cn("absolute h-px w-4 bg-current transition-transform duration-300", open ? "-rotate-45" : "translate-y-[0.2rem]")} />
             </button>
           </div>
         </div>
@@ -129,7 +138,7 @@ const NavbarHairline = ({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
             onClick={() => setOpen(false)}
-            className="fixed inset-0 z-40 bg-black/40 min-[94.5rem]:hidden"
+            className="fixed inset-0 z-40 bg-black/55 backdrop-blur-sm lg:hidden"
           />
         )}
         {open && (
@@ -139,31 +148,31 @@ const NavbarHairline = ({
             role="dialog"
             aria-modal="true"
             aria-label={menuText}
-            initial={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
+            initial={reduce ? { opacity: 0 } : { opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, y: -10 }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-x-0 top-16 z-50 min-[94.5rem]:hidden"
+            className="fixed inset-x-0 top-16 z-50 lg:hidden"
           >
-            <div className="kit-card mx-auto mt-2 flex w-[var(--container)] flex-col gap-1 p-4 lg:mr-[calc((100%-var(--container))/2)] lg:w-[22rem]">
+            <div className="kit-card mx-auto mt-3 flex w-[var(--container)] flex-col gap-1 p-4">
               {navItems.map((item, i) => (
                 <a
                   key={`${i}-${item.href}`}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="flex h-11 items-center border-b border-foreground/[0.06] text-[length:var(--text-body-lg)] leading-none"
+                  className="flex h-12 items-center border-b border-border/70 text-[length:var(--text-body-lg)] leading-none text-foreground/90 transition-colors hover:text-primary"
                 >
                   {item.name}
                 </a>
               ))}
-              <div className={cn("mt-3 flex flex-col gap-2", !textLink && "lg:hidden")}>
+              <div className="mt-3 flex flex-col gap-2">
                 {primaryButton && (
-                  <a href={primaryButton.href} onClick={() => setOpen(false)} className="btn-primary inline-flex h-11 w-full items-center px-4 rounded-[var(--radius-button)] text-[length:var(--text-small)] lg:hidden">
+                  <a href={primaryButton.href} onClick={() => setOpen(false)} className="btn-primary inline-flex h-11 w-full items-center rounded-[var(--radius-button)] px-4 text-[length:var(--text-small)]">
                     {primaryButton.text}
                   </a>
                 )}
                 {textLink && (
-                  <a href={textLink.href} onClick={() => setOpen(false)} className="btn-secondary inline-flex h-11 w-full items-center px-4 rounded-[var(--radius-button)] text-[length:var(--text-small)]">
+                  <a href={textLink.href} onClick={() => setOpen(false)} className="btn-secondary inline-flex h-11 w-full items-center rounded-[var(--radius-button)] px-4 text-[length:var(--text-small)]">
                     {textLink.text}
                   </a>
                 )}

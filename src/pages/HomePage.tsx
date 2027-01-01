@@ -5,25 +5,23 @@ import PricingHairlineCards from "@/components/sections/pricing/PricingHairlineC
 import TestimonialLogoCarousel from "@/components/sections/testimonial/TestimonialLogoCarousel";
 import FaqCardGrid from "@/components/sections/faq/FaqCardGrid";
 import ContactFormGlassPhoto from "@/components/sections/contact/ContactFormGlassPhoto";
-import StrandField from "@/components/kit/StrandField";
+import StudioBackdrop from "@/components/background/StudioBackdrop";
 import LoaderStrandRing from "@/components/loaders/LoaderStrandRing";
 import { Box, Code2, Compass, Hexagon, Layers, Triangle } from "lucide-react";
 
 export default function HomePage() {
   return (
     <>
-      <StrandField
-
-      />
+      <StudioBackdrop />
 
       <LoaderStrandRing
         brand="AXIS AGENT"
-        introDelay={1.4}
+        introDelay={1.25}
       />
 
       <div id="hero" data-webild-section="HeroBadgeCentered" data-webild-section-id="HeroBadgeCentered-1" data-section="hero">
         <HeroBadgeCentered
-          introDelay={1.4}
+          introDelay={1.25}
           badge={{
             label: "Studio",
             text: "Custom web design and development",
