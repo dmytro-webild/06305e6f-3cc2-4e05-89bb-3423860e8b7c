@@ -10,7 +10,9 @@ import AnimatedRobotStage from "@/components/hero/AnimatedRobotStage";
 import TemplatePreviewModal, {
   type TemplatePreviewItem,
 } from "@/components/hero/TemplatePreviewModal";
+import TemplateVideo from "@/components/hero/TemplateVideo";
 import Media from "@/components/kit/Media";
+import { isVideoSrc } from "@/components/kit/mediaSrc";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -222,7 +224,18 @@ const HeroBadgeCentered = ({
                   aria-hidden={copyIdx === 1 || undefined}
                   className="flex shrink-0 gap-4 pr-4"
                 >
-                  {images.map((image, idx) => (
+                  {images.map((image, idx) => {
+                    const videoSrc =
+                      image.previewSrc && isVideoSrc(image.previewSrc)
+                        ? image.previewSrc
+                        : isVideoSrc(image.imageSrc)
+                          ? image.imageSrc
+                          : undefined;
+                    const posterSrc = isVideoSrc(image.imageSrc) ? undefined : image.imageSrc;
+                    const mediaClassName =
+                      "h-full w-full object-cover opacity-85 transition-[transform,opacity,filter] duration-700 [filter:saturate(0.75)_contrast(1.04)_brightness(0.86)] group-hover:scale-105 group-hover:opacity-100 group-hover:[filter:saturate(1)_contrast(1.06)_brightness(0.98)]";
+
+                    return (
                     <button
                       key={`${copyIdx}-${image.imageSrc}-${idx}`}
                       type="button"
@@ -235,13 +248,24 @@ const HeroBadgeCentered = ({
                       }
                       className="kit-card-sheen group relative h-[9.5rem] w-[16rem] shrink-0 cursor-pointer overflow-hidden rounded-[var(--radius-image)] bg-card text-left shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--titanium-highlight)_12%,transparent)] transition-shadow duration-500 hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--accent)_48%,transparent)] focus-visible:outline-none focus-visible:shadow-[inset_0_0_0_1px_var(--accent)] sm:h-[11rem] sm:w-[19rem]"
                     >
-                      <Media
-                        src={image.imageSrc}
-                        alt={image.imageAlt ?? "Website template preview"}
-                        loading={copyIdx === 0 && idx < 4 ? "eager" : "lazy"}
-                        decoding="async"
-                        className="h-full w-full object-cover opacity-85 transition-[transform,opacity,filter] duration-700 [filter:saturate(0.75)_contrast(1.04)_brightness(0.86)] group-hover:scale-105 group-hover:opacity-100 group-hover:[filter:saturate(1)_contrast(1.06)_brightness(0.98)]"
-                      />
+                      {videoSrc ? (
+                        <TemplateVideo
+                          src={videoSrc}
+                          poster={posterSrc}
+                          alt={image.imageAlt ?? "Website template preview"}
+                          ariaHidden={copyIdx === 1}
+                          posterLoading={copyIdx === 0 && idx < 4 ? "eager" : "lazy"}
+                          className={mediaClassName}
+                        />
+                      ) : (
+                        <Media
+                          src={image.imageSrc}
+                          alt={image.imageAlt ?? "Website template preview"}
+                          loading={copyIdx === 0 && idx < 4 ? "eager" : "lazy"}
+                          decoding="async"
+                          className={mediaClassName}
+                        />
+                      )}
                       <div
                         aria-hidden="true"
                         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/88 via-background/18 to-transparent opacity-75 transition-opacity duration-500 group-hover:opacity-95"
@@ -270,7 +294,8 @@ const HeroBadgeCentered = ({
                         className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--titanium-highlight)_12%,transparent)] transition-shadow duration-500 group-hover:shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--accent)_42%,transparent)]"
                       />
                     </button>
-                  ))}
+                    );
+                  })}
                 </div>
               ))}
             </div>
