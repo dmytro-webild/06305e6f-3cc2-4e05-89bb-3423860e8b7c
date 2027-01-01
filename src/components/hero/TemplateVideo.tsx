@@ -13,6 +13,7 @@ type TemplateVideoProps = {
   alt?: string;
   ariaHidden?: boolean;
   posterLoading?: "eager" | "lazy";
+  paused?: boolean;
   className?: string;
 };
 
@@ -39,6 +40,7 @@ const TemplateVideo = ({
   alt,
   ariaHidden,
   posterLoading = "eager",
+  paused = false,
   className,
 }: TemplateVideoProps) => {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -49,6 +51,13 @@ const TemplateVideo = ({
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
+
+    if (paused) {
+      video.autoplay = false;
+      if (video.hasAttribute("autoplay")) video.removeAttribute("autoplay");
+      if (!video.paused) video.pause();
+      return;
+    }
 
     let active = true;
     let retries = 0;
@@ -76,7 +85,6 @@ const TemplateVideo = ({
 
     const attemptPlay = () => {
       if (!active || !video.isConnected) return;
-      applyPlaybackAttributes(video);
       if (!video.paused && !video.ended) {
         clearRetry();
         return;
@@ -188,8 +196,9 @@ const TemplateVideo = ({
       video.removeEventListener("waiting", onStalledOrWaiting);
       document.removeEventListener("visibilitychange", onVisibilityOrShow);
       window.removeEventListener("pageshow", onVisibilityOrShow);
+      if (!video.paused) video.pause();
     };
-  }, [resolvedSrc]);
+  }, [resolvedSrc, paused]);
 
   return (
     <div className="relative h-full w-full">
@@ -207,7 +216,7 @@ const TemplateVideo = ({
         ref={videoRef}
         data-webild-media=""
         src={resolvedSrc}
-        autoPlay
+        autoPlay={!paused}
         muted
         loop
         playsInline
@@ -219,7 +228,7 @@ const TemplateVideo = ({
         aria-label={ariaHidden ? undefined : alt || undefined}
         onLoadedData={() => setLoadedSrc(resolvedSrc)}
         onPlaying={() => setLoadedSrc(resolvedSrc)}
-        className={cn("relative", className, poster && !hasFrame && "bg-transparent shadow-none")}
+        className={cn("relative transform-gpu", className, poster && !hasFrame && "bg-transparent shadow-none")}
       />
     </div>
   );

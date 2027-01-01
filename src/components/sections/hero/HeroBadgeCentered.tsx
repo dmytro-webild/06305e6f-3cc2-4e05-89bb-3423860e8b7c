@@ -255,6 +255,7 @@ const HeroBadgeCentered = ({
                           alt={image.imageAlt ?? "Website template preview"}
                           ariaHidden={copyIdx === 1}
                           posterLoading={copyIdx === 0 && idx < 4 ? "eager" : "lazy"}
+                          paused={previewIndex !== null}
                           className={mediaClassName}
                         />
                       ) : (
